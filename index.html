@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- The browser itself blocks this page from contacting any other site. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
-<title>Recall plan for this week</title>
+<title>Recall plan</title>
 <link rel="icon" href="data:,">
 <style>
 :root{--ink:#14213a;--soft:#53607a;--line:#d5dbe6;--field:#7b88a1;--page:#eef2f8;--blue:#1746c7;--blue-dark:#10349a;--blue-tint:#e3ebff;
  --park:#9a3a08;--park-tint:#ffe5d3;--yellow:#fff0b8;--yellow-line:#e2c04a;--red:#a81e1e;--red-tint:#fdeceb}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0 auto;padding:40px 20px 96px;max-width:760px;color:var(--ink);background:var(--page);
+html{scroll-padding-top:4px}
+body{margin:0 auto;padding:28px 20px 96px;max-width:760px;color:var(--ink);background:var(--page);
  font:18px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,ul{margin:0} ul{padding:0;list-style:none}
 h1{font-size:clamp(32px,6.4vw,44px);line-height:1.12;font-weight:750;letter-spacing:-.022em;text-wrap:balance}
@@ -43,8 +44,10 @@ input[type=checkbox]{flex:none;width:28px;height:28px;margin:0;accent-color:var(
  background:#fff;border:2px solid var(--field);border-radius:12px;appearance:textfield;-moz-appearance:textfield}
 .store input::-webkit-inner-spin-button,.store input::-webkit-outer-spin-button{appearance:none;margin:0}
 .store input:focus{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:1px}
-#go{margin-top:28px} #using{margin-top:20px}
-#wait{display:flex;align-items:center;margin-top:12px;min-height:27px}
+.name{margin-top:20px} .name label{display:block;font-size:20px;font-weight:700}
+.name input{display:block;width:100%;height:56px;margin-top:6px;padding:0 16px;font:inherit;font-size:20px;color:inherit;background:#fff;border:2px solid var(--field);border-radius:12px}
+.name input:focus{border-color:var(--blue);outline:3px solid var(--blue);outline-offset:1px} .name input[aria-invalid]{border-color:var(--red)}
+#using{margin-top:12px}
 .spin{width:24px;height:24px;border:3px solid #92a3c6;border-top-color:var(--blue);border-radius:50%;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
 .alert{margin-top:24px;padding:20px 22px;background:var(--red-tint);border:2px solid var(--red);border-radius:14px;overflow-wrap:anywhere}
@@ -54,7 +57,7 @@ input[type=checkbox]{flex:none;width:28px;height:28px;margin:0;accent-color:var(
 .back{margin-bottom:4px}
 .week-note{margin-bottom:16px;padding:8px 14px;font-size:16px;color:var(--soft);background:#dfe6f1;border-radius:10px}
 h1 span{display:inline-block} #honest{margin-top:14px}
-.notice p+p{margin-top:8px} #blocked,.notice p{text-wrap:pretty} .nb{white-space:nowrap} #restored:not([hidden])+p{margin-top:8px} #blocked{margin-top:14px;padding:12px 16px;background:var(--red-tint);border-left:5px solid var(--red);border-radius:6px 12px 12px 6px} #blocked strong{color:var(--red)}
+.notice p+p{margin-top:8px} #blocked,.notice p{text-wrap:pretty} .nb{white-space:nowrap} #blocked{margin-top:14px;padding:12px 16px;background:var(--red-tint);border-left:5px solid var(--red);border-radius:6px 12px 12px 6px} #blocked strong{color:var(--red)}
 .notice{margin-top:14px;padding:12px 16px;background:var(--yellow);border:1px solid var(--yellow-line);border-radius:12px}
 .notice.slim{padding:6px 14px;font-size:15px;line-height:1.4} .slim .link{font-size:15px} .slim .inline{margin:-10px 0} .slim p+p{margin-top:6px}
 #changed .line{display:flex;align-items:center;gap:4px 14px} #changed .line p{flex:1} #changed .line>.link{flex:none;margin:-12px 0}
@@ -86,9 +89,7 @@ section{margin-top:44px} section>p{margin-top:8px}
 .msg.quote{padding:0 0 0 12px;background:none;border-left:4px solid var(--ink);border-radius:0}
 .then{margin-top:6px;font-size:15px;line-height:1.4} .then ul{padding-left:17px;list-style:disc}
 .links{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:14px;margin:-6px 0 -3px;position:relative} .links .link{min-height:44px;font-size:15px}
-.no{margin:0 0 10px;font-size:16px;line-height:1.4} .no .small-btn{display:flex;margin-top:8px}
 .small-btn{min-height:44px;padding:6px 16px;font-size:16px} .wait-line{margin:8px 0 10px;font-size:16px;line-height:1.4;font-weight:600} .wait-line+button{width:100%}
-.said{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--ink)}
 .acts{display:flex;align-items:center;gap:12px} .acts>*{min-height:46px;padding-block:6px} .acts .copy{padding-inline:12px} .copy{flex:1;color:#fff;background:var(--blue)} .copy:hover:not(:disabled){background:var(--blue-dark)}
 .done{display:flex;align-items:center;gap:12px;padding:0 18px 0 14px;font-weight:650;border:2px solid var(--line);border-radius:12px;cursor:pointer}
 .is-done{background:#e2e7ef;color:var(--soft)} .is-done h3{font-weight:600}
@@ -96,7 +97,12 @@ section{margin-top:44px} section>p{margin-top:8px}
 .tip{margin-top:20px;padding-left:18px;border-left:4px solid var(--blue)}
 #waiting-btn{width:100%;margin-top:16px}
 
+.signed{margin-top:10px;font-size:16px} .fine{font-size:14px;line-height:1.4;color:var(--soft)}
+.stamp{margin:6px 0 8px;font-size:15px;line-height:1.4;font-weight:400;color:var(--soft);overflow-wrap:anywhere} .is-done .stamp{color:#45516a} .words .stamp{flex-basis:100%;margin:0}
+#sure{margin-top:8px;padding:14px 16px;background:var(--yellow);border:1px solid var(--yellow-line);border-radius:12px} #sure div{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+
 /* More, files, settings */
+#log{padding:16px 20px 12px} #log h3{font-size:18px} #log li{padding:4px 0;font-size:16px;line-height:1.4;overflow-wrap:anywhere} #log button{margin:10px 0} #log ul{margin-top:4px}
 .more{margin-top:56px;padding-top:12px;border-top:1px solid #c3ccdc}
 .rows{margin-top:4px;background:#fff;border-radius:16px;overflow:hidden} .rows>*+*{border-top:1px solid var(--line)}
 .rows summary,.rows>button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:60px;padding:12px 20px;font-weight:600;text-align:left;color:var(--ink);cursor:pointer;list-style:none}
@@ -112,11 +118,48 @@ section{margin-top:44px} section>p{margin-top:8px}
 .check{display:flex;align-items:center;gap:14px;min-height:48px;cursor:pointer}
 #pickers{margin-top:28px} #files .lead,section>p{text-wrap:pretty}
 #files .primary{margin:28px 0 12px} #print-frame{position:absolute;width:0;height:0;border:0}
+/* Top bar and views */
+#top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px} #app-name{font-size:22px;font-weight:750;letter-spacing:-.015em}
+#top .week-note{margin:0}
+#switch{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:12px 0 0;padding:4px;background:#d0d9e9;border-radius:14px;box-shadow:0 0 0 6px var(--page)}
+#switch button{flex-direction:column;gap:0;min-width:0;min-height:58px;padding:5px 2px;font-size:19px;line-height:1.25;font-weight:700;color:var(--ink);background:none;border:0;border-radius:10px}
+#switch button small{font-size:14px;font-weight:500;color:var(--soft)} #switch button:hover{background:#e8edf6}
+#switch button[aria-current]{color:#fff;background:var(--blue)} #switch button[aria-current] small{color:#fff}
+#signed{margin:12px 0 0;font-size:16px;color:var(--soft)} .screen{margin-top:20px;scroll-margin-top:80px} .card,section{scroll-margin-top:80px}
+fieldset{margin:0;padding:0;border:0;min-width:0} legend{padding:0}
+#jobs{display:grid;gap:10px;margin-top:20px} .job{display:flex;align-items:center;gap:16px;min-height:78px;padding:12px 20px;background:#fff;border:2px solid transparent;border-radius:16px;cursor:pointer}
+.job input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--blue)} .job b{display:block;font-size:22px;line-height:1.25} .job span span{font-size:16px;color:var(--soft)}
+.job:has(:checked){border-color:var(--blue);background:var(--blue-tint)} .job:has(:focus-visible){outline:3px solid var(--blue);outline-offset:3px}
+.help{margin-top:6px;color:var(--red);font-weight:600} #open-view{margin-top:24px} #start .name{margin-top:28px}
+.pick{display:flex;align-items:center;gap:14px;margin-top:16px;font-size:20px;font-weight:700}
+.pick select{flex:1;min-width:0;min-height:56px;padding:6px 14px;font:inherit;color:inherit;background:#fff;border:2px solid var(--field);border-radius:12px}
+#parts section{margin-top:32px} #save-counts{margin-top:12px} #count-note{margin-top:10px;font-weight:600} #count-note.bad{color:var(--red)} .store .stamp{margin:2px 0 0}
+.lines{margin-top:16px;background:#fff;border-radius:16px} .lines li{padding:14px 20px} .lines li+li{border-top:1px solid var(--line)}
+.day{margin-top:14px;padding:16px 20px;background:#fff;border-radius:16px} .day h2{font-size:22px} .day p{margin-top:8px}
+.day .kind{padding:7px 12px;border-left:6px solid;border-radius:4px 10px 10px 4px}
+.kind.booked{color:#fff;background:var(--ink);border-color:var(--ink)} .kind.yes{background:#d8f2e0;border-color:#1b7a43} .kind.offered{background:#fff;border-left-style:dashed;border-color:#b98a00;box-shadow:inset 0 0 0 1px var(--yellow-line)}
+.sum{margin-top:16px;font-size:20px;font-weight:600}
+.big{margin-top:16px;padding:18px 20px;color:#fff;background:var(--ink);border-radius:16px;font-size:20px;font-weight:600;line-height:1.35} .big b{display:block;font-size:60px;line-height:1.05;font-variant-numeric:tabular-nums}
+.nums{margin-top:14px;background:#fff;border-radius:16px} .nums li{display:flex;align-items:center;gap:16px;min-height:62px;padding:8px 20px;font-size:19px;line-height:1.3} .nums li+li{border-top:1px solid var(--line)}
+.nums b{flex:none;width:1.6em;font-size:34px;line-height:1;font-weight:750;text-align:right;font-variant-numeric:tabular-nums} .nums small{display:block;font-size:16px;color:var(--soft)}
+#overview section{margin-top:28px} #overview .small-btn{margin-top:20px}
+.answer{margin-top:10px} .answer>p{font-size:16px;line-height:1.4} .answer p+p{margin-top:6px} .answer .state{font-size:18px;font-weight:650;color:var(--ink)}
+.answers{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:8px;margin-top:6px} .answers button{min-height:48px;padding:6px 4px;font-size:17px}
+.time label{display:block;font-size:16px;font-weight:650} .time div{display:flex;gap:10px;margin-top:6px} .time{margin-top:8px}
+.time input{flex:1;min-width:0;min-height:48px;padding:4px 12px;font:inherit;font-size:20px;color:inherit;background:#fff;border:2px solid var(--field);border-radius:12px} .time button{min-height:48px;color:#fff;background:var(--blue)} .time button:hover:not(:disabled){background:var(--blue-dark)}
+.after{display:flex;gap:10px;margin-top:10px}
+.card[data-state=yes] :is(.msg,.then,.links,.top .status),.card[data-state=no] :is(.msg,.then,.links,.top .status){display:none}
+#plan-label{margin-top:10px}
+.start-week{display:block!important} .start-week small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+#over{padding:4px 20px 14px} #over .link{color:var(--red)}
+footer{margin-top:48px}
 @media (max-width:560px){
  body{padding:12px 16px 32px;font-size:17px} .lead{font-size:18px} h2{font-size:24px} h3{font-size:21px} section{margin-top:28px} .card{padding:12px 16px}
  .stores{gap:12px;margin:24px 0 16px} .store{padding:14px 14px 12px} .store label{font-size:18px} .store input{height:72px;font-size:38px} .store p{font-size:15px}
- .primary{min-height:64px;font-size:20px} .move{padding:10px 16px;font-size:17px} .top{gap:9px} .status{font-size:14px} .top .status{max-width:195px} .acts>*{min-height:44px;padding-block:5px} #list h1{font-size:29px} #list p{line-height:1.42}
- .file{align-items:flex-start;flex-direction:column;gap:10px} #go{margin-top:20px} #match{width:100%} .more{margin-top:36px}
+ .primary{min-height:64px;font-size:20px} .move{padding:10px 16px;font-size:17px} .top{gap:9px} .status{font-size:14px} .top .status{max-width:195px} .acts>*{min-height:44px;padding-block:5px} #calls h1{font-size:29px} #calls p{line-height:1.42}
+ .file{align-items:flex-start;flex-direction:column;gap:10px} #match{width:100%} .more{margin-top:36px}
+ #app-name{font-size:20px} #top .week-note{padding:4px 12px;font-size:15px} #switch{margin-top:10px} #switch button{font-size:16px} .progress{flex-wrap:wrap;gap:4px;padding:6px 0} #tally{font-size:15px;letter-spacing:-.01em} .bar{flex-basis:100%} .day p:not(.kind){font-size:16px} #signed{margin-top:8px;font-size:15px} .screen{margin-top:12px}
+ h1{font-size:29px} .pick{margin-top:12px} #parts section{margin-top:24px} #parts .stores{margin:14px 0 12px} #match{width:100%} .lines li,.day,.nums li{padding-inline:16px} footer{margin-top:32px} .job{min-height:70px;padding:10px 16px} #jobs{margin-top:14px;gap:8px} #start .name{margin-top:20px}
 }
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:4s} .bar i{transition:none}}
 </style>
@@ -125,53 +168,87 @@ section{margin-top:44px} section>p{margin-top:8px}
 <noscript><p class="alert">This page needs JavaScript turned on.</p></noscript>
 <template id="i-text"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 3h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-7l-6 5v-5H5a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z"/></svg></template>
 <template id="i-call"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.5 9.8 3l1.5 4.7-2.3 2.1a14 14 0 0 0 5.2 5.2l2.1-2.3 4.7 1.5.5 3.2a3 3 0 0 1-3.2 3.4C10.3 20.2 3.8 13.7 3.2 5.7A3 3 0 0 1 6.6 2.5z"/></svg></template>
+<header id="top">
+  <p id="app-name">Recall plan</p>
+  <p class="week-note" id="week-note" hidden></p>
+</header>
+<nav id="switch" aria-label="Choose a view" hidden></nav>
 <main>
+<p id="signed" hidden></p>
+<div id="trouble"><div class="alert" id="error" role="alert" tabindex="-1" hidden></div></div>
 
-<div id="opening" class="screen" hidden>
-  <h1 tabindex="-1"><span class="spin" aria-hidden="true"></span>Getting your list ready...</h1>
+<div id="opening" class="screen">
+  <h1 tabindex="-1"><span class="spin" aria-hidden="true"></span>Getting the plan ready...</h1>
 </div>
 
-<div id="home" class="screen">
-  <p class="week-note" hidden></p>
-  <h1 tabindex="-1">Recall plan for this week</h1>
-  <p class="lead">First, how many fuel pump kits does each store have? Ask the parts manager. A kit is the boxed part for this recall.</p>
-  <div class="alert" id="error" role="alert" tabindex="-1" hidden></div>
-  <form id="form" novalidate>
-    <div class="stores" id="stores"></div>
-    <p id="restored" hidden>Using the counts you typed earlier. <button type="button" class="link inline" id="clear-counts">Clear</button></p>
-    <p id="blank-help">Don't know yet? Leave it blank. Those customers will show as Wait.</p>
-    <button type="button" id="match">Counts match the paperwork</button>
-    <div id="go">
-      <button class="primary" id="run" disabled><span class="spin" aria-hidden="true"></span>Getting ready...</button>
-      <p class="soft small" id="wait">This takes a few seconds. You can type your counts now.</p>
+<div id="start" class="screen" hidden>
+  <form id="start-form" novalidate>
+    <fieldset>
+      <legend><h1 tabindex="-1">What's your job today?</h1></legend>
+      <div id="jobs"></div>
+      <p id="job-help" class="help" role="alert"></p>
+    </fieldset>
+    <div class="name">
+      <label for="who">Your name</label>
+      <input type="text" id="who" maxlength="60" autocomplete="name" autocapitalize="words" spellcheck="false" required aria-describedby="who-help">
+      <p id="who-help" class="help" role="alert"></p>
     </div>
+    <button class="primary" id="open-view">Start</button>
   </form>
-  <p class="soft small" id="using"></p>
 </div>
 
-<div id="list" class="screen" hidden></div>
+<div id="parts" class="screen" hidden>
+  <h1 tabindex="-1">Count and move kits</h1>
+  <div class="pick"><label for="parts-store">Store</label><select id="parts-store"></select></div>
+  <section>
+    <h2 id="count-title">How many fuel pump kits does each store have?</h2>
+    <p class="soft" id="blank-help">A kit is the boxed part for this recall. Not counted yet? Leave it blank.</p>
+    <form id="form" novalidate>
+      <div class="stores" id="stores"></div>
+      <button type="button" id="match">Counts match the paperwork</button>
+      <button class="primary" id="save-counts">Save counts</button>
+      <p id="count-note" role="status"></p>
+    </form>
+  </section>
+  <div id="parts-plan"></div>
+</div>
+
+<div id="calls" class="screen" hidden></div>
+
+<div id="service" class="screen" hidden>
+  <h1 tabindex="-1" id="service-title"></h1>
+  <div class="pick"><label for="service-store">Store</label><select id="service-store"></select></div>
+  <div id="service-week"></div>
+</div>
+
+<div id="overview" class="screen" hidden></div>
 
 <div id="files" class="screen" hidden>
-  <button type="button" class="link back" data-go="home">Back to kit counts</button>
+  <button type="button" class="link back" data-go="view">Back</button>
   <h1 tabindex="-1">Use new files</h1>
-  <p class="lead">Pick this week's four files. If you don't pick one, we keep using the file shown.</p>
+  <p class="lead">Whoever starts Monday loads the four files once. If you don't pick one, we keep using the file shown.</p>
+  <p class="soft small" id="using"></p>
   <div id="pickers"></div>
-  <button type="button" class="primary" data-go="home">Use these files</button>
+  <button type="button" class="primary" data-go="view">Use these files</button>
   <button type="button" class="link" id="sample">Load the example week</button><br>
   <button type="button" class="link" data-go="settings">Settings</button>
 </div>
 
 <div id="settings" class="screen" hidden>
-  <button type="button" class="link back" data-go="home">Back to kit counts</button>
+  <button type="button" class="link back" data-go="view">Back</button>
   <h1 tabindex="-1">Settings</h1>
   <div class="fields">
     <div><label for="day">What day is today?</label><select id="day"></select></div>
     <div><label for="week">Which week? Pick its Monday.</label><input type="date" id="week"></div>
     <label class="check"><input type="checkbox" id="include"> Also offer open times today</label>
   </div>
-  <button type="button" class="primary" data-go="home">Save</button>
+  <button type="button" class="primary" data-go="view">Save</button>
 </div>
 </main>
+<footer id="foot" hidden>
+  <p class="fine" id="honesty">Views keep each job's screen separate. They are not logins. Everything is saved in this browser only, so people on other computers won't see each other's work until this is connected to your systems.</p>
+  <div id="more-box"></div>
+</footer>
 <p class="vh" id="status" role="status"></p>
 
 <script type="module">
@@ -179,6 +256,7 @@ const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DAY_NAMES = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
 const FILES = {"holds.csv": "Who is waiting", "arrivals.csv": "Kits that arrived",
   "booked.csv": "Appointments already made", "week_capacity.csv": "Open shop time"};
+const JOB_HOURS = 2.8;     // same as planner.py
 const SAMPLE_WEEK = "2026-11-16";
 const DOWNLOADS = {"plan.md": "text/markdown", "plan.json": "application/json", "texts.csv": "text/csv",
   "call_list.csv": "text/csv", "plan.html": "text/html"};
@@ -212,7 +290,7 @@ run_planner`;
 
 const $ = id => document.getElementById(id);
 const loaded = {};            // file name -> {bytes, label, sample}, or {problem}
-let runPlanner = null, py = null, reading = 0, weekTouched = false, haveList = false, blobUrls = [];
+let runPlanner = null, py = null, reading = 0, weekTouched = false, blobUrls = [];
 
 // All page content is built here with textContent, so nothing in a file can act as HTML.
 function el(tag, props = {}, ...kids) {
@@ -273,51 +351,81 @@ function thisMonday() {
   return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
 }
 
-// ---- Screens. The browser's own Back button works too. ----
+const VIEWS = {parts: ["Parts", "Hal", "Count the kits and move them"], calls: ["Calls", "Jasmine", "Contact the customers"],
+  service: ["Service", "Tricia", "See each day at one store"], overview: ["Overview", "Renee", "See how the week is going"]};
+
+// ---- Saved on this device ----
+const canStore = (() => { try { localStorage.setItem("recall-test", "1"); localStorage.removeItem("recall-test"); return true; } catch { return false; } })();
+const store = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key); } catch { /* no storage here */ } }
+};
+
+// ---- Screens. Four are views, one for each job. The browser's own Back button works too. ----
+let view = "", screen = "", current = null, stale = true;   // current = the plan every view reads; stale = make it again
 function show(name, remember = true) {
-  if (name === "list" && !haveList) name = "home";
+  if (name === "view") name = view || "start";
+  if (VIEWS[name] && !signer()) { pickJob(name); name = "start"; }
+  if (VIEWS[name]) { view = name; store.set("recall-view", name); }
   if (remember && history.state?.screen !== name) history.pushState({screen: name}, "");
-  for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== name;
-  drawUsing();
+  screen = name;
+  refreshPlan();
+  draw();
   scrollTo(0, 0);
-  $(name).querySelector("h1").focus({preventScroll: true});
+  ($("error").checkVisibility() ? $("error") : document.querySelector(".screen:not([hidden]) h1"))?.focus({preventScroll: true});
 }
-history.replaceState({screen: "home"}, "");
-addEventListener("popstate", e => show(e.state?.screen ?? "home", false));
+function draw() {
+  const isView = !!VIEWS[screen], broken = !$("error").hidden, waiting = isView && screen !== "parts" && !current;
+  for (const s of document.querySelectorAll(".screen")) s.hidden = s.id !== (waiting ? !broken && "opening" : screen);
+  $("trouble").hidden = !isView && screen !== "start";
+  $("switch").hidden = $("signed").hidden = screen === "start" || !view;
+  $("foot").hidden = !isView;
+  for (const b of $("switch").children) if (b.dataset.view === view) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  if (view) $("signed").replaceChildren(`Signed as ${signer()} (${VIEWS[view][0]}). `, el("button", {type: "button", class: "link inline", id: "change-name", onclick: () => { pickJob(view); show("start"); $("who").focus(); $("who").select(); }}, "Change"));
+  drawFiles();
+  if (!isView) return;
+  openMarks($("week").value);
+  if (screen === "parts") drawParts();
+  if (screen === "service" && current) drawService();
+  if (screen === "overview" && current) drawOverview();
+  drawMore();
+}
+addEventListener("popstate", e => show(e.state?.screen ?? "view", false));
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) show(b.dataset.go); });
+const pickJob = name => { const box = $(`job-${name}`); if (box) box.checked = true; };
+for (const [name, [label, person, does]] of Object.entries(VIEWS)) {
+  $("switch").append(el("button", {type: "button", "data-view": name, onclick: () => show(name)}, label, el("small", {}, person)));
+  $("jobs").append(el("label", {class: "job"}, el("input", {type: "radio", name: "job", id: `job-${name}`, value: name}), el("span", {}, el("b", {}, label), el("span", {}, `${person}: ${does[0].toLowerCase()}${does.slice(1)}`))));
+}
 
 // ---- Files ----
 const samples = () => Object.keys(FILES).filter(n => loaded[n]?.sample);
-function drawUsing() {
-  const old = samples(), mixed = old.length && old.length < Object.keys(FILES).length;
+function drawFiles() {
+  const old = samples(), all = Object.keys(FILES).every(n => loaded[n]), example = old.length === Object.keys(FILES).length;
   $("using").replaceChildren(`Using the files for the week of ${niceDate($("week").value, true)}. `,
-    mixed ? el("strong", {}, `Still from the example week: ${old.map(n => FILES[n]).join(", ")}. `) : "",
-    el("button", {type: "button", class: "link", "data-go": "files"}, "Use new files"));
-  const all = Object.keys(FILES).every(n => loaded[n]), example = old.length === Object.keys(FILES).length;
-  const go = (screen, words) => el("button", {type: "button", class: "link inline", "data-go": screen}, words);
-  for (const note of document.querySelectorAll(".week-note")) {
-    note.hidden = !all || (!example && $("week").value === thisMonday());
-    note.replaceChildren(...(example ? [`Example week: ${niceDate(SAMPLE_WEEK, true)}. For a real week, tap `, go("files", "Use new files"), "."]
-      : [`This plan is for the week of ${niceDate($("week").value, true)}. Check the date in `, go("settings", "Settings"), "."]));
-  }
+    old.length && !example ? el("strong", {}, `Still from the example week: ${old.map(n => FILES[n]).join(", ")}.`) : "");
+  const go = (screen, words) => el("button", {type: "button", class: "link inline", "data-go": screen}, words), note = $("week-note");
+  note.hidden = !all || (!example && old.length === 0 && $("week").value === thisMonday());
+  note.replaceChildren(...(example ? [`Example week: ${niceDate(SAMPLE_WEEK, true)}. For a real week, tap `, go("files", "Use new files"), "."]
+    : [old.length ? `Still from the example week: ${old.map(n => FILES[n]).join(", ")}. ` : "", `This plan is for the week of ${niceDate($("week").value, true)}. Check the date in `, go("settings", "Settings"), "."]));
 }
+function makeAgain() { stale = true; current = null; clearError(); }
 function filesChanged(names, keepCounts = false) {
-  haveList = false;
-  if (!keepCounts) clearCounts();
-  clearError();
+  makeAgain();
+  if (!keepCounts) setCounts({});
   for (const name of names) {
     const f = loaded[name], now = $(`now-${name}`);
     now.classList.toggle("bad", !f.bytes);
     now.textContent = f.bytes ? `${f.label}, ${count(records(f.bytes).length, "row")}` : f.problem;
   }
   if (!weekTouched) $("week").value = samples().length === Object.keys(FILES).length ? SAMPLE_WEEK : thisMonday();
-  if (!keepCounts) clearCounts();                     // also for the week we just moved to
-  if (names.includes("arrivals.csv")) drawStores();
-  drawUsing();
+  if (!keepCounts) setCounts({});                     // also for the week we just moved to
+  drawStores();
+  drawFiles();
 }
 async function busy(work) {
-  reading++; updateRun();
-  try { await work(); } finally { reading--; updateRun(); }
+  reading++;
+  try { await work(); } finally { reading--; if (!reading) { refreshPlan(); draw(); } }
 }
 const loadSample = keepCounts => busy(async () => {
   await Promise.all(Object.keys(FILES).map(async name => {
@@ -345,46 +453,59 @@ for (const [name, what] of Object.entries(FILES)) {
     el("label", {class: "btn"}, input, "Choose file", el("span", {class: "vh"}, ` for ${what}`))));
 }
 
-// ---- Screen 1: count your kits. Typed counts are kept on this device, by week. ----
-const store = {
-  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
-  set(key, value) { try { if (value) localStorage.setItem(key, JSON.stringify(value)); else localStorage.removeItem(key); } catch { /* no storage here */ } }
-};
+// ---- Kit counts. Saved on this device, by week, when someone presses Save counts. ----
+let counts = {}, storeNames = [];
 const countsKey = () => `recall-counts:${$("week").value}`, countBoxes = () => [...$("stores").querySelectorAll("input")];
-function saveCounts() {
-  const typed = countBoxes().filter(n => /^\d+$/.test(n.value)).map(n => [n.dataset.store, n.value]);
-  store.set(countsKey(), typed.length ? Object.fromEntries(typed) : null);
-  if (!typed.length) $("restored").hidden = true;
-}
-function clearCounts() {
-  for (const n of countBoxes()) n.value = "";
-  saveCounts();
+const shownBoxes = () => countBoxes().filter(n => !n.closest(".store").hidden);
+function setCounts(next) {
+  counts = next;
+  store.set(countsKey(), Object.keys(next).length ? next : null);
 }
 function drawStores() {
   const rows = loaded["arrivals.csv"]?.bytes ? records(loaded["arrivals.csv"].bytes) : [];
   const byStore = new Map(rows.filter(r => r.get("store")).map(r => [r.get("store"), r]));
-  const saved = new Map(Object.entries(store.get(countsKey()) ?? {}));
-  $("stores").replaceChildren(...[...byStore].map(([store, r], i) => {
+  if (canStore) counts = Object.fromEntries(Object.entries(store.get(countsKey()) ?? {}).filter(([, v]) => /^\d+$/.test(v)));
+  storeNames = [...byStore.keys()];
+  $("stores").replaceChildren(...[...byStore].map(([place, r], i) => {
     const kits = Number(r.get("counted_on_hand_before")) + Number(r.get("kits_on_shipping_notice")), inFile = r.get("counted_after_truck");
-    return el("div", {class: "store"}, el("label", {for: `count-${i}`}, store),
-      el("input", {type: "number", id: `count-${i}`, min: 0, step: 1, inputmode: "numeric", autocomplete: "off", "data-store": store, "data-paperwork": !inFile && Number.isInteger(kits) && kits >= 0 ? kits : null, onfocus: e => e.target.select(), "aria-describedby": `info-${i} blank-help`}),
-      el("p", {class: "soft small", id: `info-${i}`}, inFile ? `Already counted: ${inFile}. Type to change it.` : `Shipping paperwork says ${Number.isFinite(kits) ? kits : "?"}`));
+    return el("div", {class: "store"}, el("label", {for: `count-${i}`}, place),
+      el("input", {type: "number", id: `count-${i}`, min: 0, step: 1, inputmode: "numeric", autocomplete: "off", "data-store": place, "data-paperwork": !inFile && Number.isInteger(kits) && kits >= 0 ? kits : null, onfocus: e => e.target.select(), "aria-describedby": `info-${i} blank-help`}),
+      el("p", {class: "soft small", id: `info-${i}`}, inFile ? `Already counted: ${inFile}. Type to change it.` : `Shipping paperwork says ${Number.isFinite(kits) ? kits : "?"}`),
+      el("p", {class: "stamp"}));
   }));
-  for (const n of countBoxes()) n.value = saved.get(n.dataset.store) ?? "";
-  $("restored").hidden = !countBoxes().some(n => n.value);
-  $("match").hidden = !countBoxes().some(n => n.dataset.paperwork);
+  for (const n of countBoxes()) n.value = counts[n.dataset.store] ?? "";
+  countNote("");
+  for (const [id, all] of [["parts-store", true], ["service-store", false]]) {
+    const kept = store.get(`recall-${id}`);
+    $(id).replaceChildren(...(all ? [el("option", {value: ""}, "All stores")] : []), ...storeNames.map(s => el("option", {value: s}, s)));
+    $(id).value = storeNames.includes(kept) ? kept : all ? "" : storeNames[0] ?? "";
+  }
 }
+function countNote(words, bad = false) { $("count-note").textContent = words; $("count-note").classList.toggle("bad", bad); }
+const unsaved = n => n.validity.badInput || n.value !== (counts[n.dataset.store] ?? "");
+const noteUnsaved = () => countNote(countBoxes().some(unsaved) ? "Not saved yet. Press Save counts." : "");
 // Only empty boxes are filled. A store already counted in the file keeps that count.
 function matchPaperwork() {
-  for (const n of countBoxes()) if (!n.value && !n.validity.badInput && n.dataset.paperwork) {
-    n.value = n.dataset.paperwork;
-    n.dispatchEvent(new Event("input", {bubbles: true}));
-  }
-  $("status").textContent = "Empty boxes filled with the paperwork numbers";
+  for (const n of shownBoxes()) if (!n.value && !n.validity.badInput && n.dataset.paperwork) n.value = n.dataset.paperwork;
+  noteUnsaved();
 }
-function enterCount(place) {
-  show("home");
-  countBoxes().find(n => n.dataset.store === place)?.focus();
+function saveCounts() {
+  const boxes = shownBoxes(), wrong = boxes.find(n => n.validity.badInput || (n.value && !/^\d+$/.test(n.value)));
+  if (wrong) { countNote(`The kit count for ${wrong.dataset.store} must be a whole number, 0 or more. Nothing was saved.`, true); return wrong.focus(); }
+  const changed = boxes.filter(unsaved);
+  if (!changed.length) return countNote(boxes.some(n => n.value) ? "Already saved. Nothing changed." : "Type a count first.");
+  const next = {};
+  for (const n of countBoxes()) {
+    const value = changed.includes(n) ? n.value : counts[n.dataset.store];
+    if (value) next[n.dataset.store] = value;
+  }
+  setCounts(next);
+  for (const n of changed) record(`count ${n.dataset.store}`, n.value, {action: "counted", store: n.dataset.store, result: n.value ? count(+n.value, "kit") : "count removed"});
+  makeAgain();
+  refreshPlan();
+  draw();
+  countNote(countBoxes().some(unsaved) ? "Counts saved. Another store has a count that is not saved yet." : "Counts saved.");
+  if (!$("error").hidden) $("error").focus();
 }
 function arrivalsWithCounts(bytes, typed) {
   if (!typed.size) return bytes;
@@ -406,40 +527,27 @@ function arrivalsWithCounts(bytes, typed) {
   return new TextEncoder().encode(csvText(rows));
 }
 
-// ---- Make the list ----
-function updateRun() {
-  if (!runPlanner) return;
-  $("run").disabled = reading > 0;
-  $("run").textContent = "Show who to contact";
-  $("wait").hidden = true;
-}
+// ---- Make the plan. All four views read this one plan. ----
 function clearError() { $("error").hidden = true; $("error").replaceChildren(); }
 function showError(message, fix = "file") {
-  haveList = false;
-  show("home");
-  const button = {file: ["Choose a different file", "files"], date: ["Change the date", "settings"]}[fix];
+  const [words, screen] = {file: ["Choose a different file", "files"], date: ["Change the date", "settings"]}[fix];
   $("error").replaceChildren(el("h2", {}, "We couldn't make the plan."), el("p", {}, message), el("p", {}, `Fix the ${fix} and try again.`),
-    button ? el("button", {type: "button", "data-go": button[1]}, button[0]) : "");
+    el("button", {type: "button", "data-go": screen}, words));
   $("error").hidden = false;
-  $("error").focus({preventScroll: true});
-  $("error").scrollIntoView({block: "nearest"});
 }
 function pageTrouble(message) {
-  if (!$("opening").hidden) show("home", false);
   $("error").replaceChildren(el("h2", {}, "This page has a problem."), el("p", {}, message),
     el("button", {type: "button", onclick: () => location.reload()}, "Reload the page"));
   $("error").hidden = false;
 }
-function makePlan() {
+function refreshPlan() {
+  if (!stale || !runPlanner || reading || !VIEWS[screen]) return;
+  stale = false;
   clearError();
-  const typed = new Map();
-  for (const input of $("stores").querySelectorAll("input")) {
-    const value = input.value.trim();
-    if (input.validity.badInput || (value && !/^\d+$/.test(value)))
-      return showError(`The kit count for ${input.dataset.store} must be a whole number, 0 or more.`, "count");
-    if (value) typed.set(input.dataset.store, value);
-  }
-  saveCounts();
+  makePlan();
+}
+function makePlan() {
+  const typed = new Map(storeNames.filter(s => counts[s]).map(s => [s, counts[s]]));
   const args = ["data/", "--today", $("day").value, "--week-of", $("week").value];
   if ($("include").checked) args.push("--include-today");
   try {
@@ -455,14 +563,23 @@ function makePlan() {
     if (result.error) return showError(result.error.replace(/^ERROR: /, ""), /week-of/.test(result.error) ? "date" : "file");
     const out = {};
     for (const name of Object.keys(DOWNLOADS)) out[name] = py.FS.readFile(`/work/out/${name}`);
-    drawList(out, whatChanged(JSON.parse(decode(out["plan.json"])), typed));
-    haveList = true;
-    show("list");
+    const plan = JSON.parse(decode(out["plan.json"]));
+    openMarks(plan.week_of);
+    // Only the store a kit comes from matters, so a store nothing depends on is not named.
+    const sources = new Set([...plan.offers.map(o => o.kit_from), ...plan.kit_moves.map(m => m.from)]);
+    const uncounted = plan.kits.filter(k => !k.counted && sources.has(k.store)).map(k => k.store);
+    current = {plan, out, change: whatChanged(plan, typed), uncounted, noKit: withoutKit(plan)};
+    drawCalls(current);
   } catch (e) {
     console.error(e);
+    current = null;
     pageTrouble(String(e.message ?? e));
   }
 }
+const waitFor = place => current.uncounted.includes(place) ? place : null;
+const sum = (rows, n) => rows.reduce((a, r) => a + n(r), 0);
+const shortAt = place => sum(current.plan.flags, f => { const m = f.issue.match(/^(.+) is short (\d+) kit\(s\)/); return m?.[1] === place ? +m[2] : 0; });
+const kitsAt = k => k.booked + k.free - shortAt(k.store);   // the count if there is one, the paperwork number if not
 
 // ---- What a new count changed. Only lists made from the same files and settings are compared. ----
 const offerMark = o => `offer ${o.day} ${o.offer_store}`;
@@ -486,27 +603,102 @@ function dismissChange(week) {
   if (last) { last.change = null; lastLists.set(key, last); store.set(key, last); }
 }
 
-// ---- Done marks. Kept on this device, by week and car. The value says what was done, so a customer whose
+// ---- Marks. Kept on this device, by week and car. The value says what was done, so a customer whose
 // offer changes after a new count (or who goes from waiting to an offer) is not shown as already contacted. ----
-let marks = new Map(), prefix = "";
+// Each mark is {what, who, when}. Marks saved by an older version are plain text: they still count, with no name or time.
+let marks = new Map(), prefix = "", logKey = "";
+function readMark(text) {
+  try { const m = JSON.parse(text); if (typeof m?.what === "string") return m; } catch { /* plain text */ }
+  return {what: text};
+}
 function openMarks(week) {
-  prefix = `recall-done:${week}:`;
+  prefix = `recall-done:${week}:`; logKey = `recall-log:${week}`;
   const kept = new Map();
-  try { for (const k of Object.keys(localStorage)) if (k.startsWith(prefix)) kept.set(k, localStorage.getItem(k)); marks = kept; }
+  try { for (const k of Object.keys(localStorage)) if (k.startsWith(prefix)) kept.set(k, readMark(localStorage.getItem(k))); marks = kept; }
   catch { /* no storage here: marks last until the page closes */ }
 }
-function setMark(key, value) {
+const markOf = key => marks.get(prefix + key), whatOf = key => markOf(key)?.what;
+function setMark(key, mark) {
   const k = prefix + key;
-  if (value) marks.set(k, value); else marks.delete(k);
-  try { if (value) localStorage.setItem(k, value); else localStorage.removeItem(k); } catch { /* same */ }
+  if (mark) marks.set(k, mark); else marks.delete(k);
+  store.set(k, mark);
 }
-function doneBox(key, value, onflip, label) {
-  const box = el("input", {type: "checkbox", "aria-label": label, onchange: () => { setMark(key, box.checked && value); onflip(box.checked); }});
-  box.checked = marks.get(prefix + key) === value;
+
+// ---- Who did what, and when. The log only grows: undoing adds a line. ----
+const signer = () => $("who").value.trim().replace(/\s+/g, " ");
+const LOG_HEAD = ["when", "who", "action", "car_number", "store", "how", "offer_day", "agreed_time", "result"];
+const LOG_NOTE = "This log is saved in this browser only. Someone on another computer won't see it. Download it at the end of the day.";
+const logsHere = new Map();   // used only when the browser has no storage
+function readLog() {          // read fresh each time, so a second tab does not wipe the first tab's lines
+  const kept = canStore ? store.get(logKey) : logsHere.get(logKey);
+  return Array.isArray(kept) ? kept : [];
+}
+function writeLog(rows) { logsHere.set(logKey, rows); store.set(logKey, rows.length && rows); }
+function record(key, what, entry, extra = {}) {   // what = "" takes the mark off
+  const when = new Date().toISOString(), who = signer();
+  setMark(key, what ? {what, who, when, ...extra} : null);
+  writeLog([...readLog(), {when, who, ...entry, ...(what ? {} : {action: "undone", result: entry.action === "counted" ? "count removed" : "undone"})}]);
+}
+const two = n => String(n).padStart(2, "0");
+function clock(iso) {         // Mon 9:14 am
+  const d = new Date(iso);
+  return `${["Sun", ...DAYS][d.getDay()]} ${d.getHours() % 12 || 12}:${two(d.getMinutes())} ${d.getHours() < 12 ? "am" : "pm"}`;
+}
+function localIso(iso) {      // this computer's own time, with its offset from UTC
+  const d = new Date(iso), off = -d.getTimezoneOffset(), a = Math.abs(off);
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}T${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}${off < 0 ? "-" : "+"}${two(Math.floor(a / 60))}:${two(a % 60)}`;
+}
+const stampWords = (lead, mark) => mark?.who ? `${lead} ${mark.who}, ${clock(mark.when)}` : "";
+function logWords(e) {
+  const car = `car ${e.car_number}`, slot = `${e.offer_day} at ${e.store}`, by = e.how === "text" ? "by text" : "by phone";
+  const did = e.action === "counted" ? `counted ${e.store}: ${e.result}`
+    : e.result === "count removed" ? `removed the count for ${e.store}`
+    : e.action === "kit_moved" ? `moved ${e.result}, ${e.store}`
+    : e.action === "said_no" ? `marked ${car} as said no. Slot free: ${slot}`
+    : e.action === "said_yes" ? `marked ${car} as said yes, ${slot}, ${e.agreed_time ? `drop-off ${e.agreed_time}` : "time not agreed yet"}`
+    : e.action === "no_answer" ? `got ${e.result} from ${car}`
+    : e.action === "undone" ? (e.car_number ? `undid a mark on ${car}` : `undid the kit move, ${e.store}`)
+    : e.offer_day ? `offered ${car} ${slot}, ${by}` : `told ${car} they are still waiting, ${by}`;
+  return `${clock(e.when)}: ${e.who} ${did}`;
+}
+function downloadLog() {
+  const rows = readLog().map(e => LOG_HEAD.map(h => h === "when" ? localIso(e.when) : e[h] ?? ""));
+  const url = URL.createObjectURL(new Blob([csvText([LOG_HEAD, ...rows])], {type: "text/csv"}));
+  const a = el("a", {href: url, download: "contact_log.csv", hidden: true});
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+// ---- What the customer said. Kept by car, with the offer it answers, so an answer never carries over to a different day.
+// {what, result: "yes" | "no" | "none", time, tries, prev}. prev is the answer before it, which Undo brings back. ----
+function answerOf(car, offer) {
+  const a = markOf(`answer ${car}`), old = markOf(`no ${car}`);   // "no CAR" is how an older version saved a no
+  return a?.what === offer ? a : old?.what === offer ? {...old, result: "no"} : null;
+}
+const contacted = (car, offer) => whatOf(car) === offer || !!answerOf(car, offer);
+const stateOf = o => ({done: contacted(o.vin_id, offerMark(o)), answer: answerOf(o.vin_id, offerMark(o))});
+const clockTime = t => { const [h, m] = t.split(":"); return `${h % 12 || 12}:${m} ${h < 12 ? "am" : "pm"}`; };
+function tally(offers) {
+  const all = offers.map(stateOf), n = result => all.filter(s => s.answer?.result === result).length;
+  return {contacted: all.filter(s => s.done).length, yes: n("yes"), no: n("no"), none: n("none")};
+}
+// Customers already told about a day they can no longer have. Checking Contacted on their new card settles it.
+function lostSlots({offers, waiting}) {
+  return [...waiting.map(w => [w.vin_id, "waiting"]), ...offers.map(o => [o.vin_id, offerMark(o)])].filter(([car, slot]) => {
+    const m = whatOf(car);
+    return m?.startsWith("offer ") && m !== slot && answerOf(car, m)?.result !== "no";
+  }).map(([car]) => ({car, yes: answerOf(car, whatOf(car))?.result === "yes"}));
+}
+const lostYes = plan => {
+  const cars = lostSlots(plan).filter(c => c.yes).map(c => c.car);
+  return cars.length ? el("p", {class: "notice", id: "lost-yes"}, el("strong", {}, `Said yes to a day we no longer have a kit for: ${cars.join(", ")}.`), " Calls needs to tell them.") : "";
+};
+function doneBox(key, value, entry, onflip, label) {
+  const box = el("input", {type: "checkbox", "aria-label": label, onchange: () => { record(key, box.checked ? value : "", entry); onflip(box.checked); }});
+  box.checked = whatOf(key) === value;
   return box;
 }
 
-// ---- Screen 2: today's list ----
+// ---- Customer cards ----
 async function copy(text, button) {
   let ok = true;
   try { await navigator.clipboard.writeText(text); }
@@ -528,34 +720,72 @@ function splitScript(script) {
   return {words: m[1], notes: m[2].split(/(?<=[.?!]"?)\s+(?=[A-Z])/).filter(Boolean).map(n => n.replace(/^Hold this slot until/, "Keep this slot for them until")
     .replace(/^Ask for text opt-in:/, "Ask:").replace(/^Ask if/, "Also ask if"))};
 }
-function card({order, channel, car, title, waitFor, park, why, message, mark, onflip, saidNo}) {
+function card({order, channel, car, title, waitFor, park, why, message, mark, onflip, saidNo, slot = {}}) {
   const text = channel === "text", kind = text ? "text" : "call", {words, notes} = text ? {words: message, notes: []} : splitScript(message);
-  const noKey = `no ${car}`, refresh = () => {
-    const no = !!saidNo && marks.get(prefix + noKey) === mark;
-    node.classList.toggle("is-done", box.checked || no);
-    acts.hidden = no;
-    if (saidNo) { said.hidden = !no; markNo.hidden = no; }
+  const entry = {car_number: car, how: kind, store: slot.store ?? "", offer_day: slot.day ?? ""}, isOffer = !!saidNo, answer = () => isOffer ? answerOf(car, mark) : null;
+  let changing = false;
+  const button = (cls, words, onclick, label) => el("button", {type: "button", class: cls, onclick, "aria-label": label}, words);
+  const say = (result, extra = {}) => {
+    const was = answer(), action = {yes: "said_yes", no: "said_no", none: "no_answer"}[result], time = extra.time ? clockTime(extra.time) : "";
+    setMark(`no ${car}`, null);
+    record(`answer ${car}`, mark, {...entry, action, agreed_time: time,
+      result: {yes: time ? "said yes, drop-off time agreed" : "said yes, time not agreed yet", no: "said no, slot free", none: `no answer, ${count(extra.tries, "try", "tries")}`}[result]},
+      {result, ...extra, prev: was?.result === "yes" ? was.prev : was});
+    flip();
   };
-  const flip = () => { refresh(); onflip?.(); }, setNo = on => { setMark(noKey, on && mark); flip(); };
-  const box = doneBox(car, mark, flip, `Done, car ${car}`);
+  const undo = () => {
+    const was = answer();
+    setMark(`no ${car}`, null);
+    record(`answer ${car}`, "", entry);
+    if (was.prev) setMark(`answer ${car}`, was.prev);
+    changing = false; flip();
+    (panel.querySelector(".yes") ?? panel).focus();
+  };
+  const undoButton = () => button("small-btn undo", "Undo", undo, `Undo the answer, car ${car}`);
+  const choices = () => el("div", {class: "answers", role: "group", "aria-label": `What did the customer say? Car ${car}`},
+    button("yes", "Yes", () => { say("yes"); panel.querySelector("input").focus(); }), button("no", "No", () => { say("no"); panel.querySelector(".undo").focus(); }),
+    button("none", "No answer", () => { say("none", {tries: (answer()?.tries ?? 0) + 1}); panel.querySelector(".none").focus(); }));
+  const timeForm = a => {
+    const input = el("input", {type: "time", required: true}), help = el("p", {class: "help", role: "alert"});
+    input.value = a.time ?? "";
+    return el("form", {class: "time", novalidate: true, onsubmit: e => {
+      e.preventDefault();
+      if (!input.value) { help.textContent = "Type the time first, for example 8:00 am."; return input.focus(); }
+      changing = false; say("yes", {time: input.value}); panel.querySelector(".undo").focus();
+    }}, el("label", {}, "Drop-off time they agreed to", el("div", {}, input, el("button", {}, "Save"))), help);
+  };
+  const drawPanel = a => {
+    const state = (...kids) => el("p", {class: "state"}, ...kids), after = (...kids) => el("div", {class: "after"}, ...kids);
+    if (!a) return [el("p", {}, "What did they say?"), choices()];
+    if (a.result === "none") return [state(`No answer yet. Try again before 5 pm. ${count(a.tries, "try", "tries")}.`), choices(), after(undoButton())];
+    if (a.result === "no") return [state(`Said no. Slot free: ${saidNo.slot}`), el("p", {}, saidNo.words, saidNo.go ? [" ", button("link inline go-waiting", "Go to the still-waiting list", saidNo.go)] : ""), after(undoButton())];
+    if (!a.time || changing) return [state(a.time ? "Said yes." : "Said yes, time not agreed yet"), timeForm(a), after(undoButton())];
+    return [state(`Said yes. ${slot.day}, ${clockTime(a.time)} at ${slot.store}.`), el("p", {}, "Now make the appointment in your scheduling system."),
+      after(button("small-btn", "Change time", () => { changing = true; refresh(); panel.querySelector("input").focus(); }), undoButton())];
+  };
+  const refresh = () => {
+    const a = answer(), done = box.checked || !!a, result = a?.result ?? "", closed = result === "yes" || result === "no";
+    node.dataset.state = result || (done ? "contacted" : "");
+    node.classList.toggle("is-done", done && result !== "none" && !(result === "yes" && !a.time));
+    stamp.textContent = a ? stampWords({yes: "Said yes,", no: "Said no,", none: "No answer,"}[result], a) : box.checked ? stampWords("Contacted by", markOf(car)) : "";
+    stamp.hidden = !stamp.textContent;
+    panel.hidden = !isOffer || !done;
+    if (!panel.hidden) panel.replaceChildren(...drawPanel(a));
+    if (waitFor) hold.firstChild.textContent = `${done ? "You already contacted this customer." : "Don't contact yet."} Parts has not counted ${waitFor}'s kits.`;
+    else { acts.hidden = closed; doneLabel.hidden = !!a; }
+  };
+  const flip = () => { refresh(); onflip?.(); };
+  const stamp = el("p", {class: "stamp", hidden: true}), panel = el("div", {class: "answer", tabindex: -1, hidden: true});
+  const box = doneBox(car, mark, {...entry, action: "contacted", result: slot.day ? "offer sent" : "told still waiting"}, flip, `Contacted, car ${car}`);
   const msg = el("div", {class: `msg short${text ? "" : " quote"}`}, el("span", {}, words));
   const full = el("button", {type: "button", class: "link full", "aria-expanded": "false", onclick: () => {
     const short = msg.classList.toggle("short");
     full.setAttribute("aria-expanded", !short);
     full.textContent = short ? "Show full message" : "Show less";
   }}, "Show full message");
-  const markNo = el("button", {type: "button", class: "small-btn mark-no", onclick: () => { setNo(true); undo.focus(); }}, "Mark as said no");
-  const undo = el("button", {type: "button", class: "small-btn", "aria-label": `Undo said no, car ${car}`, onclick: () => { setNo(false); (acts.querySelector("input, button")).focus(); }}, "Undo");
-  const said = saidNo ? el("div", {class: "said", hidden: true}, el("span", {}, `Said no. Slot free: ${saidNo.slot}`), undo) : null;
-  const no = saidNo && !waitFor ? el("div", {class: "no", hidden: true}, el("p", {}, saidNo.words,
-    saidNo.go ? [" ", el("button", {type: "button", class: "link inline go-waiting", onclick: saidNo.go}, "Go to the still-waiting list")] : ""), markNo) : null;
-  // Until the store is counted there is nothing to send: no message, no Copy, no Done.
-  const acts = waitFor ? el("div", {class: "hold"},
-      el("p", {class: "wait-line"}, `${box.checked ? "You already contacted this customer." : "Don't contact yet."} Ask parts how many kits ${waitFor} has.`),
-      el("button", {type: "button", class: "small-btn", onclick: () => enterCount(waitFor)}, `Enter ${waitFor}'s count`))
-    : el("div", {class: "acts"},
-      el("button", {type: "button", class: "copy", onclick: e => copy(words, e.currentTarget)}, text ? "Copy message" : "Copy what to say"),
-      el("label", {class: "done"}, box, "Done"));
+  // Until the store is counted there is nothing to send: no message, no Copy, no Contacted.
+  const hold = el("p", {class: "wait-line"}, ""), doneLabel = el("label", {class: "done"}, box, "Contacted");
+  const acts = el("div", {class: "acts"}, button("copy", text ? "Copy message" : "Copy the words", e => copy(words, e.currentTarget)), doneLabel);
   const node = el("li", {class: `card${waitFor ? " wait" : ""}`, "data-channel": kind, "data-car": car},
     el("div", {class: "top"}, order ? el("span", {class: "num"}, order) : null, el("span", {class: `how ${kind}`}, icon(kind), kind.toUpperCase()),
       el("span", {class: `status ${waitFor ? "hold-on" : "ok"}`}, waitFor ? waitWords(waitFor) : text ? "OK to send" : "OK to call")),
@@ -566,8 +796,8 @@ function card({order, channel, car, title, waitFor, park, why, message, mark, on
     el("p", {class: "why"}, why),
     ...(waitFor ? [] : [msg,
       notes.length ? el("div", {class: "then"}, el("b", {}, "Then:"), el("ul", {}, notes.map(n => el("li", {}, n)))) : null,
-      el("div", {class: "links"}, full, no ? toggle(null, "link said-no", no, "Said no, or no answer?", "Said no, or no answer?") : null), no]),
-    said, acts);
+      el("div", {class: "links"}, full)]),
+    waitFor ? hold : acts, panel, stamp);
   refresh();
   return node;
 }
@@ -588,37 +818,22 @@ function withoutKit(plan) {
     return {store, cars: short - (arriving - forOffers)};
   }).filter(s => s.cars > 0);
 }
-function drawList(out, change) {
-  const plan = JSON.parse(decode(out["plan.json"])), {offers, waiting, kit_moves: moves, totals: t} = plan;
-  openMarks(plan.week_of);
-  // Only the store a kit comes from matters, so a store nothing depends on is not named.
-  const sources = new Set([...offers.map(o => o.kit_from), ...moves.map(m => m.from)]);
-  const uncounted = plan.kits.filter(k => !k.counted && sources.has(k.store)).map(k => k.store);
-  const waitFor = place => uncounted.includes(place) ? place : null;
+// ---- Calls ----
+let onLog = () => {};          // redraws the last lines of the log under More
+function drawCalls({plan, out, change, uncounted, noKit}) {
+  const {offers, waiting, totals: t} = plan, missing = sum(noKit, s => s.cars);
   const words = new Map([...records(out["texts.csv"]).map(r => [r.get("hold_id"), r.get("message")]), ...records(out["call_list.csv"]).map(r => [r.get("hold_id"), r.get("script")])]);
-  const kitsToMove = moves.reduce((a, m) => a + m.kits, 0), noKit = withoutKit(plan), missing = noKit.reduce((a, s) => a + s.cars, 0);
-
-  // Contact these customers
-  const bar = el("i"), tally = el("span", {id: "tally"});
-  const startOver = el("button", {type: "button", class: "link", id: "start-over", onclick: () => {
-    if (!confirm("Clear every Done and Said no mark, and every kit count you typed for this week?")) return;
-    for (const k of [...marks.keys()]) setMark(k.slice(prefix.length), "");
-    clearCounts();
-    lastLists.clear(); store.set(`recall-list:${plan.week_of}`, null);
-    makePlan();                 // the paperwork numbers are back, so the list may differ
-  }}, "Start over");
+  const bar = el("i"), line = el("span", {id: "tally"});
   const update = () => {
-    const n = offerCards.filter(c => c.classList.contains("is-done")).length;
-    tally.textContent = `${n} of ${offers.length} done`;
-    bar.style.width = `${100 * n / (offers.length || 1)}%`;
-    startOver.hidden = !marks.size && !countBoxes().some(b => b.value);
+    const n = tally(offers);
+    line.textContent = `${n.contacted} contacted · ${n.yes} yes · ${n.no} no · ${n.none} no answer · of ${offers.length}`;
+    bar.style.width = `${100 * n.contacted / (offers.length || 1)}%`;
+    onLog();
     drawTold();
   };
-  // Customers already told about a day they can no longer have. Checking Done on their new card settles it.
-  const slots = new Map([...waiting.map(w => [w.vin_id, "waiting"]), ...offers.map(o => [o.vin_id, offerMark(o)])]);
   const named = cars => cars.flatMap((c, i) => [i ? ", " : "", el("span", {class: "nb"}, `Car ${c}`)]);
   const toldBox = el("p", {class: "notice slim", id: "told"}), drawTold = () => {
-    const told = [...slots].filter(([car, slot]) => { const m = marks.get(prefix + car); return m?.startsWith("offer ") && m !== slot && marks.get(`${prefix}no ${car}`) !== m; }).map(([car]) => car);
+    const told = lostSlots(plan).map(c => c.car);
     toldBox.replaceChildren(el("strong", {}, "You already contacted ", named(told), "."), " Tell them the day is no longer available.");
     toldBox.hidden = !told.length;
   };
@@ -627,77 +842,189 @@ function drawList(out, change) {
   if (added.length) { parts.push(`${added.length} added`); details.append(`${count(added.length, "customer")} added: `, ...named(added), ". "); }
   if (moved.length) { parts.push(`${moved.length} changed`); details.append(`${count(moved.length, "customer has", "customers have")} a new day or store: `, ...named(moved), "."); }
   const changeBox = parts.length ? el("div", {class: "notice slim", id: "changed"},
-    el("div", {class: "line"}, el("p", {}, `Your new count changed the list (${parts.join(", ")}). `, toggle("change-more", "link inline", details, "Show details", "Hide details")),
-      el("button", {type: "button", class: "link", id: "dismiss", onclick: () => { dismissChange(plan.week_of); changeBox.remove(); $("list").querySelector("h1").focus({preventScroll: true}); }}, "Dismiss")), details) : "";
+    el("div", {class: "line"}, el("p", {}, `A new kit count changed the list (${parts.join(", ")}). `, toggle("change-more", "link inline", details, "Show details", "Hide details")),
+      el("button", {type: "button", class: "link", id: "dismiss", onclick: () => { dismissChange(plan.week_of); changeBox.remove(); $("calls").querySelector("h1").focus({preventScroll: true}); }}, "Dismiss")), details) : "";
   const goWaiting = () => { if (waitCards.hidden) waitButton.click(); waitButton.closest("section").scrollIntoView(); waitButton.focus({preventScroll: true}); };
   const offerCards = offers.map(o => card({order: o.order, channel: o.channel, car: o.vin_id, title: `Offer ${offerDate(plan, o.day)} at ${o.offer_store}`,
     waitFor: waitFor(o.kit_from), park: o.risk_tier === "A" && `This customer was told to park the car outside.${waitFor(o.kit_from) ? "" : " Contact them first."}`,
     saidNo: {slot: `${offerDate(plan, o.day)} at ${o.offer_store}`, go: waiting.length && goWaiting,
-      words: `Their place is kept. ${waiting.length ? `Offer this slot (${offerDate(plan, o.day)} at ${o.offer_store}) to the next person on the still-waiting list who can come that day. Ask them, their days are not on this list.` : "Nobody else is waiting, so this slot stays open."}`},
+      words: `Their place is kept. ${waiting.length ? `Offer this slot to the next person on the still-waiting list who can come that day. Ask them, their days are not on this list.` : "Nobody else is waiting, so this slot stays open."}`},
     why: [`Waiting since ${since(plan, o.said_yes_date)}.`, o.needs_loaner ? "Needs a loaner car." : "",
       o.offer_store !== o.home_store ? `Lives near ${o.home_store}, offered ${o.offer_store} to fit them in sooner.` : ""].filter(Boolean).join(" "),
-    message: words.get(o.hold_id), mark: offerMark(o), onflip: update}));
+    message: words.get(o.hold_id), mark: offerMark(o), slot: {store: o.offer_store, day: offerDate(plan, o.day)}, onflip: update}));
   const filters = [["Everyone", ""], ["Texts", "text"], ["Calls", "call"]].map(([label, kind]) =>
     el("button", {type: "button", "aria-pressed": String(!kind), onclick: e => {
       filters.forEach(b => b.setAttribute("aria-pressed", b === e.currentTarget));
       offerCards.forEach(c => { c.hidden = !!kind && c.dataset.channel !== kind; });
     }}, label));
-
-  // Everyone else
   const waitCards = el("ul", {class: "cards", id: "waiting", hidden: true}, waiting.map(w => card({channel: w.channel, car: w.vin_id,
     park: w.risk_tier === "A" && "This customer was told to park the car outside.", why: `Waiting since ${since(plan, w.said_yes_date)}. No kit and day for them this week.`,
     message: words.get(w.hold_id), mark: "waiting", onflip: update})));
   const people = waiting.length === 1 ? "the 1 person" : `the ${waiting.length} people`;
   const waitButton = toggle("waiting-btn", "", waitCards, `Show ${people} still waiting`, `Hide ${people} still waiting`);
-
-  // More
-  const frame = el("iframe", {id: "print-frame", title: "Printable plan", sandbox: "allow-same-origin allow-modals", tabindex: -1, "aria-hidden": "true"});
-  frame.srcdoc = decode(out["plan.html"]);
-  blobUrls.forEach(URL.revokeObjectURL); blobUrls = [];
-  const links = Object.entries(DOWNLOADS).map(([name, type]) => {
-    const url = URL.createObjectURL(new Blob([out[name]], {type}));
-    blobUrls.push(url);
-    return el("li", {}, el("a", {href: url, download: name}, name));
-  });
-  const blocked = plan.no_contact.filter(n => n.reason === "do_not_contact").sort((a, b) => a.hold_id.localeCompare(b.hold_id)), noPhone = plan.no_contact.filter(n => !blocked.includes(n));
-  const fold = (id, label, items, none) => el("details", {id}, el("summary", {}, label), el("ul", {class: "inner"}, items.length ? items : el("li", {}, none)));
-  const more = el("div", {class: "rows", id: "more", hidden: true},
-    fold("no-contact", `No working phone number (${noPhone.length})`, noPhone.map(n => el("li", {}, `Car number ${n.vin_id}, ${n.home_store}`)), "Everyone has a phone number."),
-    fold("fixes", `Records to fix (${plan.flags.length})`, plan.flags.map(f => el("li", {}, plainFlag(f.issue))), "Nothing to fix."),
-    el("button", {type: "button", id: "print", onclick: () => { frame.contentWindow.focus(); frame.contentWindow.print(); }}, "Print the plan"),
-    fold("downloads", "Download the files", links),
-    el("button", {type: "button", "data-go": "files"}, "Use new files"),
-    el("button", {type: "button", "data-go": "settings"}, "Settings"));
-
-  $("list").replaceChildren(
-    el("button", {type: "button", class: "link back", "data-go": "home"}, "Change kit counts"),
-    el("p", {class: "week-note", hidden: true}),
-    el("h1", {tabindex: -1}, el("span", {}, `${count(offers.length, "customer")} to contact today.`), kitsToMove ? [" ", el("span", {}, `${count(kitsToMove, "kit")} to move.`)] : ""),
+  const blocked = blockedCars(plan);
+  $("calls").replaceChildren(
+    el("h1", {tabindex: -1}, `${count(offers.length, "customer")} to contact today.`),
     el("p", {class: "soft", id: "honest"}, `${t.booked === 1 ? "1 car already has an appointment" : `${t.booked} cars already have appointments`}. If everyone says yes, ${count(t.max_installs - missing, "car gets", "cars get")} fixed this week.`,
       noKit.map(s => ` ${s.store} has no kit for ${count(s.cars, "appointment")} already made.`)),
     toldBox, changeBox,
     blocked.length ? el("p", {id: "blocked"}, el("strong", {}, `Do not contact ${blocked.length === 1 ? "this car" : "these cars"}: ${blocked.map(n => n.vin_id).join(", ")}.`), ` The ${blocked.length === 1 ? "owner" : "owners"} asked us not to.`) : "",
-    uncounted.length ? el("p", {class: "notice slim", id: "uncounted"}, `Not counted yet: ${uncounted.join(", ")}. Their customers show as Wait. `,
-      el("button", {type: "button", class: "link inline", onclick: () => enterCount(uncounted[0])}, "Enter counts")) : "",
-    el("section", {}, el("h2", {}, "1. Ask parts to move these kits today"),
-      moves.length ? el("ul", {class: "moves"}, moves.map(m => {
-        const words = `Move ${count(m.kits, "kit")} from ${m.from} to ${m.to}`;
-        const row = el("li", {}, el("label", {class: "move"}, doneBox(`move ${m.from} > ${m.to}`, String(m.kits), on => { row.classList.toggle("is-done", on); update(); }, words),
-          el("span", {class: "words"}, words, waitFor(m.from) ? el("span", {class: "status hold-on"}, waitWords(m.from)) : null)));
-        row.classList.toggle("is-done", row.querySelector("input").checked);
-        return row;
-      })) : el("p", {}, "No kits need to move.")),
-    el("section", {}, el("h2", {}, "2. Contact these customers, top to bottom"),
+    uncounted.length ? el("p", {class: "notice slim", id: "uncounted"}, `Waiting on Parts: ${uncounted.join(", ")} not counted yet. Those customers show as Wait. `,
+      el("button", {type: "button", class: "link inline", "data-go": "parts"}, "Go to Parts view")) : "",
+    el("section", {}, el("h2", {}, "Contact these customers, top to bottom"),
       offers.length ? [el("p", {id: "lookup"}, "This list has car numbers, not names. Look up each car number in your service system to get the customer's name and phone."),
-        el("p", {class: "soft"}, "This page doesn't send anything. Copy the message, send it yourself, then check Done."),
+        el("p", {class: "soft"}, "This page doesn't send anything. Copy the message, send it yourself, then check Contacted."),
         el("div", {class: "filter", role: "group", "aria-label": "Show"}, filters),
-        el("div", {class: "progress"}, tally, el("span", {class: "bar", "aria-hidden": "true"}, bar), startOver),
+        el("div", {class: "progress"}, line, el("span", {class: "bar", "aria-hidden": "true"}, bar)),
         el("ul", {class: "cards", id: "offers"}, offerCards),
         el("p", {class: "tip"}, "If someone says no, or doesn't answer by 5 pm, offer that slot to the first person on the waiting list who can do that day.")]
         : el("p", {}, plan.first_offer_day ? "There is no kit and open day to offer anyone this week." : "There are no days left this week to offer.")),
-    waiting.length ? el("section", {}, el("h2", {}, "3. Tell everyone else they are still on the list"), waitButton, waitCards) : "",
-    el("div", {class: "more"}, toggle("more-btn", "link", more, "More", "Less"), more), frame);
+    waiting.length ? el("section", {}, el("h2", {}, "Tell everyone else they are still on the list"), waitButton, waitCards) : "");
   update();
+}
+const blockedCars = plan => plan.no_contact.filter(n => n.reason === "do_not_contact").sort((a, b) => a.hold_id.localeCompare(b.hold_id));
+
+// ---- Parts: counts, kit moves, where each store's kits go. Nothing about customers. ----
+const moveKey = m => `move ${m.from} > ${m.to}`, isMoved = m => whatOf(moveKey(m)) === String(m.kits);
+function drawParts() {
+  const place = $("parts-store").value;
+  $("count-title").textContent = place ? `How many fuel pump kits does ${place} have?` : "How many fuel pump kits does each store have?";
+  $("stores").classList.toggle("one", !!place);
+  for (const n of countBoxes()) {
+    const box = n.closest(".store"), mark = markOf(`count ${n.dataset.store}`), stamp = box.querySelector(".stamp");
+    box.hidden = !!place && n.dataset.store !== place;
+    stamp.textContent = mark && mark.what === counts[n.dataset.store] ? stampWords("Counted by", mark) : "";
+    stamp.hidden = !stamp.textContent;
+  }
+  $("match").hidden = !shownBoxes().some(n => n.dataset.paperwork);
+  if (!current) return $("parts-plan").replaceChildren($("error").hidden ? el("section", {}, el("p", {class: "soft"}, "Getting the plan ready...")) : "");
+  const {plan, uncounted} = current, mine = m => !place || m.from === place || m.to === place, moves = plan.kit_moves.filter(mine);
+  $("parts-plan").replaceChildren(
+    el("section", {}, el("h2", {}, "Kits to move today"),
+      moves.length ? el("ul", {class: "moves"}, moves.map(m => {
+        const words = `Send ${count(m.kits, "kit")} from ${m.from} to ${m.to}`, stamp = el("span", {class: "stamp"});
+        const mark = on => { row.classList.toggle("is-done", on); stamp.textContent = on ? stampWords("Moved,", markOf(moveKey(m))) : ""; stamp.hidden = !stamp.textContent; };
+        const box = doneBox(moveKey(m), String(m.kits), {action: "kit_moved", store: `${m.from} to ${m.to}`, result: count(m.kits, "kit")}, on => { mark(on); onLog(); }, words);
+        const row = el("li", {}, el("label", {class: "move"}, box,
+          el("span", {class: "words"}, words, uncounted.includes(m.from) ? el("span", {class: "status hold-on"}, waitWords(m.from)) : null, stamp)));
+        mark(box.checked);
+        return row;
+      })) : el("p", {}, place ? `No kits to move to or from ${place}.` : "No kits need to move.")),
+    el("section", {}, el("h2", {}, "Where the kits go"), el("ul", {class: "lines", id: "kit-lines"}, plan.kits.filter(k => !place || k.store === place).map(k => el("li", {}, kitLine(k))))));
+}
+function kitLine(k) {
+  const {plan} = current, kits = kitsAt(k), short = shortAt(k.store), existing = Math.min(k.booked, kits);
+  const here = plan.offers.filter(o => o.offer_store === k.store && o.kit_from === k.store).length;
+  const leaving = sum(plan.kit_moves.filter(m => m.from === k.store), m => m.kits), coming = sum(plan.kit_moves.filter(m => m.to === k.store), m => m.kits);
+  const spare = kits - existing - here - leaving;
+  return [el("b", {}, `${k.store}: ${count(kits, "kit")}`), [[existing, "for existing appointments"], [here, "for new offers here"], [leaving, "leaving"], [spare, "spare"]].map(([n, words]) => n > 0 ? `, ${n} ${words}` : "").join("") + ".",
+    coming ? ` ${coming} more coming in.` : "", short ? ` ${count(short, "kit")} short for appointments already made.` : "", k.counted ? "" : el("span", {class: "soft"}, " By the paperwork, not counted yet.")];
+}
+
+// ---- Service: one store, day by day. Read only. ----
+function drawService() {
+  const {plan} = current, place = $("service-store").value, kit = plan.kits.find(k => k.store === place);
+  $("service-title").textContent = `${place} this week`;
+  if (!kit) return $("service-week").replaceChildren();
+  const booked = records(loaded["booked.csv"].bytes).filter(r => r.get("store") === place), offers = plan.offers.filter(o => o.offer_store === place).map(o => ({...o, ...stateOf(o)}));
+  const open = new Map(records(loaded["week_capacity.csv"].bytes).filter(r => r.get("store") === place).map(r => [r.get("day"), r]));
+  const yes = offers.filter(o => o.answer?.result === "yes"), wait = offers.filter(o => !["yes", "no"].includes(o.answer?.result)), cold = wait.filter(o => !o.done).length;
+  const first = plan.first_offer_day ? DAYS.indexOf(plan.first_offer_day) : DAYS.length;
+  const line = (kind, label, cars) => cars.length ? el("p", {class: `kind ${kind}`, "data-kind": kind}, el("b", {}, `${label}: ${cars.length === 1 && kind === "booked" ? "1 car" : kind === "booked" ? `${cars.length} cars` : cars.length}`), ` (${cars.join("; ")})`) : null;
+  const about = (o, ...more) => [o.vin_id, ...more, o.needs_loaner && "needs loaner"].filter(Boolean).join(", ");
+  const blocks = DAYS.map((day, i) => {
+    const at = r => r.day === day, jobs = booked.filter(r => r.get("day") === day);
+    if (i < first && !jobs.length) return null;
+    const row = open.get(day), taken = offers.filter(o => at(o) && o.answer?.result !== "no");
+    const room = Math.floor(Number(row?.get("open_certified_hours") ?? 0) / JOB_HOURS + 1e-9) - taken.length, cars = Number(row?.get("loaners_free") ?? 0);
+    return el("section", {class: "day", "data-day": day}, el("h2", {}, offerDate(plan, day)),
+      line("booked", "Already booked", jobs.map(r => r.get("vin_id"))),
+      line("yes", "Said yes", yes.filter(at).map(o => about(o, o.answer.time ? `drop-off ${clockTime(o.answer.time)}` : "drop-off time not agreed yet"))),
+      line("offered", "Offered, waiting for an answer", wait.filter(at).map(o => about(o, !o.done && "not contacted yet"))),
+      i < first ? null : [el("p", {class: "room"}, `Open shop time left: room for ${count(Math.max(room, 0), "more job")}`),
+        el("p", {class: "loaners"}, cars ? `Loaner cars left: ${Math.max(cars - taken.filter(o => o.needs_loaner).length, 0)} of ${cars}` : "Loaner cars left: none this day")]);
+  });
+  $("service-week").replaceChildren(
+    el("p", {class: "sum", id: "service-sum"}, `This week at ${place}: ${booked.length} booked, ${yes.length} said yes, ${wait.length} offered and waiting${cold ? ` (${cold} not contacted yet)` : ""}, ${count(kitsAt(kit), "kit")} on hand ${kit.counted ? "by the count" : "by the paperwork, not counted yet"}.`),
+    lostYes(plan), ...blocks.filter(Boolean));
+}
+
+// ---- Overview: the whole week in numbers. Read only. ----
+function drawOverview() {
+  const {plan, noKit} = current, {offers, kits, kit_moves: moves, no_contact: none, totals: t} = plan, n = tally(offers), asked = blockedCars(plan).length;
+  const num = (id, value, words, more) => el("li", {id: `n-${id}`}, el("b", {}, value), el("span", {}, words, more ? el("small", {}, more) : null));
+  const kitsMoving = sum(moves, m => m.kits), route = m => `${m.kits} ${m.from} to ${m.to}`;
+  $("overview").replaceChildren(
+    el("h1", {tabindex: -1}, storeNames.length === 4 ? "This week, all four stores" : `This week, all ${storeNames.length} stores`),
+    el("p", {class: "soft", id: "plan-label"}, "This is the plan and the contact log so far. It does not count finished repairs."),
+    lostYes(plan),
+    el("p", {class: "big", id: "n-most"}, el("b", {}, t.max_installs - n.no - sum(noKit, s => s.cars)), "Most cars that can be fixed this week"),
+    el("ul", {class: "nums"}, num("kits", sum(kits, kitsAt), "kits on hand", `${kits.filter(k => k.counted).length} of ${kits.length} stores counted`),
+      num("booked", t.booked, "already booked"), num("offers", t.offers, "offers to make")),
+    el("section", {}, el("h2", {}, "Contacting customers"), el("ul", {class: "nums"}, num("contacted", n.contacted, "contacted so far"), num("yes", n.yes, "said yes"), num("no", n.no, "said no"),
+      num("none", n.none, "no answer"), num("left", offers.length - n.contacted, "not contacted yet"))),
+    el("section", {}, el("h2", {}, "Store by store"), el("ul", {class: "lines", id: "store-lines"}, kits.map(k => {
+      const mine = offers.filter(o => o.offer_store === k.store), s = tally(mine);
+      return el("li", {}, el("b", {}, `${k.store}:`), ` ${count(kitsAt(k), "kit")} · ${k.booked} booked · ${count(mine.length, "offer")} · ${s.yes} yes · ${s.no} no`);
+    }))),
+    el("section", {}, el("h2", {}, "Also good to know"), el("ul", {class: "lines"},
+      el("li", {id: "n-blocked"}, `Can't be contacted: ${none.length}${none.length ? ` (${asked} asked us not to, ${none.length - asked} have no working phone)` : ""}`),
+      el("li", {id: "n-moves"}, kitsMoving ? `Kits moving: ${kitsMoving} (${moves.map(route).join(", ")}), ${sum(moves.filter(isMoved), m => m.kits)} marked moved` : "Kits moving: 0"))),
+    el("button", {type: "button", class: "small-btn", "data-log": true, onclick: downloadLog}, "Download the contact log"));
+}
+
+// ---- More: the same for every view, and the only place for it ----
+let moreFor;                   // the plan More was drawn for
+function drawMore() {
+  if (moreFor === current && $("more")) return onLog();
+  moreFor = current;
+  const logLines = el("ul"), open = $("more") && !$("more").hidden;
+  const fold = (id, label, items, none) => el("details", {id}, el("summary", {}, label), el("ul", {class: "inner"}, items.length ? items : el("li", {}, none)));
+  const startOver = el("button", {type: "button", class: "link", id: "start-over", onclick: () => { sure.hidden = false; keep.focus(); }}, "Start over");
+  const keep = el("button", {type: "button", class: "small-btn", onclick: () => { sure.hidden = true; startOver.focus(); }}, "Keep");
+  const sure = el("div", {id: "sure", role: "group", "aria-labelledby": "sure-words", hidden: true},
+    el("p", {id: "sure-words"}, "This clears everyone's counts, ticks and answers, and the contact log. Download the log first."),
+    el("div", {}, el("button", {type: "button", class: "small-btn", onclick: () => {
+      for (const k of [...marks.keys()]) setMark(k.slice(prefix.length), null);
+      writeLog([]);
+      setCounts({});
+      drawStores();
+      const list = `recall-list:${$("week").value}`;
+      lastLists.clear(); store.set(list, null);
+      makeAgain();              // the paperwork numbers are back, so the plan may differ
+      show("view");
+    }}, "Clear everything"), keep));
+  onLog = () => {
+    const log = readLog();
+    $("over").hidden = !marks.size && !log.length && !Object.keys(counts).length;
+    logLines.replaceChildren(...(log.length ? log.slice(-5).reverse().map(e => el("li", {}, logWords(e))) : [el("li", {}, "Nothing logged yet.")]));
+  };
+  let fromPlan = [], frame = "";
+  blobUrls.forEach(URL.revokeObjectURL); blobUrls = [];
+  if (current) {
+    const {plan, out} = current, blocked = blockedCars(plan), noPhone = plan.no_contact.filter(n => !blocked.includes(n));
+    frame = el("iframe", {id: "print-frame", title: "Printable plan", sandbox: "allow-same-origin allow-modals", tabindex: -1, "aria-hidden": "true"});
+    frame.srcdoc = decode(out["plan.html"]);
+    const links = Object.entries(DOWNLOADS).map(([name, type]) => {
+      const url = URL.createObjectURL(new Blob([out[name]], {type}));
+      blobUrls.push(url);
+      return el("li", {}, el("a", {href: url, download: name}, name));
+    });
+    fromPlan = [fold("no-contact", `No working phone number (${noPhone.length})`, noPhone.map(n => el("li", {}, `Car number ${n.vin_id}, ${n.home_store}`)), "Everyone has a phone number."),
+      fold("fixes", `Records to fix (${plan.flags.length})`, plan.flags.map(f => el("li", {}, plainFlag(f.issue))), "Nothing to fix."),
+      el("button", {type: "button", id: "print", onclick: () => { frame.contentWindow.focus(); frame.contentWindow.print(); }}, "Print the plan"),
+      fold("downloads", "Download the files", links)];
+  }
+  const more = el("div", {class: "rows", id: "more", hidden: true},
+    el("button", {type: "button", class: "start-week", "data-go": "files"}, "Start the week: use new files", el("small", {}, "Whoever starts Monday loads the four files once.")),
+    el("div", {id: "log"}, el("h3", {}, "Contact log"), el("p", {class: "fine"}, "The last 5 things done, newest first."), logLines,
+      el("button", {type: "button", class: "small-btn", id: "download-log", onclick: downloadLog}, "Download the contact log"), el("p", {class: "fine"}, LOG_NOTE)),
+    ...fromPlan,
+    el("button", {type: "button", "data-go": "settings"}, "Settings"),
+    el("div", {id: "over"}, startOver, sure));
+  $("more-box").replaceChildren(el("div", {class: "more"}, toggle("more-btn", "link", more, "More", "Less"), more), frame);
+  if (open) $("more-btn").click();
+  onLog();
 }
 function toggle(id, cls, target, open, close) {
   const b = el("button", {type: "button", id, class: cls, "aria-expanded": "false", onclick: () => {
@@ -711,25 +1038,33 @@ function toggle(id, cls, target, open, close) {
 // ---- Start ----
 $("day").append(...DAYS.map((d, i) => el("option", {value: d}, DAY_NAMES[i])));
 $("week").value = SAMPLE_WEEK;
-$("week").addEventListener("input", () => { weekTouched = true; });
-for (const id of ["form", "settings"]) $(id).addEventListener("input", () => { haveList = false; clearError(); });
-$("form").addEventListener("submit", e => {
-  e.preventDefault();
-  if ($("run").disabled) return;
-  $("run").disabled = true;
-  $("run").textContent = "Making your list...";
-  setTimeout(() => { try { makePlan(); } finally { updateRun(); } }, 30);   // let the button repaint first
-});
-$("stores").addEventListener("input", saveCounts);
+$("week").addEventListener("input", () => { weekTouched = true; drawStores(); });   // each week has its own counts
+$("settings").addEventListener("input", () => { makeAgain(); drawFiles(); });
+$("form").addEventListener("submit", e => { e.preventDefault(); saveCounts(); });
+$("stores").addEventListener("input", noteUnsaved);
 $("match").addEventListener("click", matchPaperwork);
-$("clear-counts").addEventListener("click", () => { haveList = false; clearError(); clearCounts(); });
-$("sample").addEventListener("click", async () => { await loadSample(); show("home"); });
-drawUsing();
-const filesIn = loadSample(true);
-// Work already started for this week: go straight back to the list.
-openMarks($("week").value);
-const reopening = marks.size > 0 || !!store.get(countsKey());
-if (reopening) show("opening", false);
+for (const id of ["parts-store", "service-store"]) $(id).addEventListener("change", () => { store.set(`recall-${id}`, $(id).value); draw(); });
+$("start-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const job = document.querySelector("#jobs :checked");
+  $("job-help").textContent = job ? "" : "Pick your job first.";
+  $("who-help").textContent = signer() ? "" : "Type your name so the log shows who did what.";
+  if (!signer()) $("who").setAttribute("aria-invalid", "true");
+  if (!job) return $("job-parts").focus();
+  if (!signer()) return $("who").focus();
+  store.set("recall-name", signer());
+  show(job.value);
+});
+$("jobs").addEventListener("change", () => { $("job-help").textContent = ""; });
+$("who").addEventListener("input", () => { if (signer()) { $("who-help").textContent = ""; $("who").removeAttribute("aria-invalid"); } });
+$("sample").addEventListener("click", async () => { await loadSample(); show("view"); });
+const savedName = store.get("recall-name"), savedView = store.get("recall-view");
+if (typeof savedName === "string") $("who").value = savedName;
+if (VIEWS[savedView]) view = savedView;
+// Someone with a saved job and name goes straight back to their view. Everyone else picks a job first.
+const reopening = !!view && !!signer(), filesIn = loadSample(true);
+show("view", false);
+history.replaceState({screen}, "");
 try {
   const source = async name => {
     const r = await fetch(`./${name}`, {cache: "no-cache"});
@@ -742,18 +1077,16 @@ try {
   py.FS.writeFile("/work/planner.py", planner);
   py.FS.writeFile("/work/render.py", render);
   runPlanner = py.runPython(RUN);
-  updateRun();
-  if (reopening) {
-    await filesIn;
-    if (!$("opening").hidden) makePlan();
-    if (haveList) $("list").querySelector("#offers .card:not(.is-done)")?.scrollIntoView();
-  }
+  await filesIn;
+  refreshPlan();
+  if (VIEWS[screen]) draw();
+  if (reopening && screen === "calls" && scrollY === 0 && marks.size) $("calls").querySelector('#offers .card[data-state=""]')?.scrollIntoView();
 } catch (e) {
-  $("run").textContent = "Could not get ready";
-  $("wait").hidden = true;
   pageTrouble(location.protocol === "file:" ? "Open this page from its web link, not as a file on this computer."
     : `It could not finish loading. Check your internet connection, then reload. (${e.message ?? e})`);
+  draw();
 }
+document.documentElement.dataset.ready = "1";
 </script>
 </body>
 </html>

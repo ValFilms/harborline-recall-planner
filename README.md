@@ -6,7 +6,16 @@ It writes the plan, the draft texts and the call scripts. A person checks them a
 
 ## How to run it next Monday
 
-Easiest: open the page (index.html, hosted from this repo). Type the kit count for each store and press "Show who to contact". You get a to-do list: kits to move, then one card per customer with the message to copy. "Use new files" loads next Monday's four files. It runs the same planner.py in the browser. Nothing leaves the computer.
+Easiest: open the page (index.html, hosted from this repo). Pick your job and type your name. The four buttons at the top switch views:
+
+- Parts: count the kits at each store, then tick off the kits to move today.
+- Calls: one card per customer, with the message to copy and buttons for what they said.
+- Service: one store, day by day. What is already booked, who said yes, and what room is left.
+- Overview: the whole week in plain numbers, for all the stores.
+
+Views keep each job's screen separate. They are not logins. Everything is saved in this browser only, so people on other computers won't see each other's work until this is connected to your systems.
+
+Whoever starts Monday loads the four new files once, under More: "Start the week: use new files". The page runs the same planner.py in the browser. Nothing leaves the computer.
 
 Or from a command line:
 
@@ -32,6 +41,14 @@ If a file has a mistake, the run stops and says what is wrong. The files in `out
 6. If the customer needs a loaner car, one must be free at that store that day.
 7. We try the home store first, on the earliest day that suits the customer. We try another store only if the customer said that is OK. If a store has a bay but no kit, a spare kit can come from another store.
 8. Everyone else we can contact goes on the waiting list, keeps their place, and is told so.
+
+## Who did what, and when
+
+Type your name once on the page. Each count, kit move, contact and answer (yes, no, no answer) then shows who did it and when. The page also keeps a contact log, with the drop-off time when a customer agreed one. It is under More: "Download the contact log" saves contact_log.csv.
+
+This log is saved in this browser only. Someone on another computer won't see it. Download it at the end of the day.
+
+There are no accounts and no server, and it is not connected to the dealership's own systems yet. For each car number, the log holds who made contact, when and how (text or call). Matched with closed repair orders, that is proof of contact.
 
 ## What it does not do
 
