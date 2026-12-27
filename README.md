@@ -6,6 +6,10 @@ It writes the plan, the draft texts and the call scripts. A person checks them a
 
 ## How to run it next Monday
 
+Easiest: open the page (index.html, hosted from this repo). Load the four files, type each store's truck count, press "Make this week's plan". It runs the same planner.py in the browser. Nothing leaves the computer.
+
+Or from a command line:
+
 1. Put the four new files in `data/`: holds.csv, arrivals.csv, booked.csv and week_capacity.csv.
 2. Each parts manager unloads the truck and counts every kit in the store, old stock included. Put that number in arrivals.csv, in a column named `counted_after_truck`. Add the column if it is not there. Leave it blank if the truck is not counted yet.
 3. Run this command from this folder. Change the date to that Monday.

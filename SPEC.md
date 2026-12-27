@@ -94,7 +94,7 @@ call_list.csv: hold_id,vin_id,type(offer|waiting),order,script. Only channel `ca
 Nobody with channel `none` appears in either file.
 
 Offer text (cross-store adds the bracket part; loaner adds its sentence):
-"Harborline {offer_store}: we have your Calder fuel pump recall part and one is set aside for you. We can do the repair {day} {date} at {offer_store}[, about half an hour from {home_store}, where a bay is open sooner]. It takes about 3 hours. [A loaner car is held for you.] Reply YES and we will confirm a drop-off time with you, or NO to keep your place for another day. You are not booked until you confirm. We hold this until 5 pm today. Reply STOP to opt out."
+"Harborline {offer_store}: we have your Calder fuel pump recall part and one is set aside for you. We can do the repair {day} {date} at {offer_store}[, about half an hour from {home_store}, where we can fit you in sooner]. It takes about 3 hours. [A loaner car is held for you.] Reply YES and we will confirm a drop-off time with you, or NO to keep your place for another day. You are not booked until you confirm. We hold this until 5 pm today. Reply STOP to opt out."
 
 Waiting text:
 "Harborline {home_store}: you are still on our list for the Calder fuel pump recall and you keep your place. We do not have a part and a day for you this week. You are not booked. We will text you again next Monday with where you stand. Reply STOP to opt out."

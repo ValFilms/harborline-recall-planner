@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The browser itself blocks this page from contacting any other site. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Harborline recall planner</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--ink:#1c2630;--soft:#55616d;--rule:#cfd6dc;--field:#7d8994;--accent:#1b5480;--tint:#eef3f7;--warn:#a8231b;--warnbg:#fdf3f2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0 auto;padding:28px 32px 48px;max-width:1240px;color:var(--ink);background:#fff;
+ font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-variant-numeric:tabular-nums}
+h1{font-size:26px;line-height:1.2;margin:0} h2{font-size:19px;margin:0 0 4px;color:var(--accent)} h3{font-size:16px;margin:0 0 4px}
+p{margin:4px 0 12px;max-width:76ch} a{color:var(--accent)}
+.soft{color:var(--soft)} .small{font-size:14px}
+section{margin-top:32px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 16px;font:inherit;font-weight:600;
+ color:var(--accent);background:#fff;border:1px solid var(--accent);border-radius:4px;cursor:pointer}
+button:hover:not(:disabled),.btn:hover{background:var(--tint)}
+a.btn{text-decoration:none}
+.primary{min-height:48px;padding:10px 26px;color:#fff;background:var(--accent)} .primary:hover:not(:disabled){background:#123d5f}
+button:disabled{color:#4a555f;background:#e6eaed;border-color:#b6bfc7;cursor:not-allowed}
+:focus-visible,.file:focus-within .btn{outline:3px solid var(--accent);outline-offset:2px}
+.file input:focus-visible{outline:0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;margin-bottom:12px} .head p{margin-bottom:0}
+.files,.stores{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.file,.store{border:1px solid var(--rule);border-radius:4px;padding:14px 16px;min-width:0}
+.file{display:flex;flex-direction:column;position:relative} .file p{margin:0 0 6px} .file .now{flex:1;overflow-wrap:anywhere;margin-bottom:12px}
+.file .btn{align-self:flex-start}
+label.l{display:block;font-weight:600;margin-bottom:4px}
+input[type=number],input[type=date],select{min-height:42px;padding:6px 10px;font:inherit;color:inherit;background:#fff;border:1px solid var(--field);border-radius:4px}
+.store input{width:100%} .store p{margin:6px 0 0}
+.opts{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px 28px;margin-top:20px}
+.check{display:flex;align-items:center;gap:10px;min-height:42px} .check input{width:20px;height:20px;accent-color:var(--accent)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:28px} .go p{margin:0}
+.alert{max-width:none;margin:20px 0 0;padding:14px 16px;border:1px solid var(--warn);border-radius:4px;background:var(--warnbg);overflow-wrap:anywhere}
+.alert strong{color:var(--warn)} .alert p{margin:4px 0 0}
+#results{padding-top:24px;border-top:1px solid var(--rule)} #results:focus,#error:focus{outline:0}
+.sums{display:flex;flex-wrap:wrap;margin:16px 0 0;border-block:2px solid var(--accent)}
+.sums div{flex:1 1 150px;padding:10px 20px 12px 0} .sums b{display:block;font-size:34px;font-weight:650;line-height:1.15;white-space:nowrap} .sums span{color:var(--soft)}
+.sums .max{flex:1.6 1 250px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;margin:28px 0 0;border-bottom:1px solid var(--rule)}
+.tabs button{color:var(--soft);border:0;border-bottom:3px solid transparent;border-radius:0;padding:7px 12px;background:none}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent)}
+.panel{padding-top:16px}
+.wide{overflow-x:auto} table{border-collapse:collapse;width:100%;margin:4px 0 16px;font-size:15px}
+.fit table{width:auto;min-width:min(420px,100%)}
+th,td{text-align:left;vertical-align:top;padding:8px 16px 8px 0;border-bottom:1px solid var(--rule)}
+thead th{color:var(--soft);font-weight:600;border-bottom:1.5px solid var(--ink);white-space:nowrap}
+.n{text-align:right} .nw{white-space:nowrap} .why{min-width:230px} .script{min-width:440px} .flag{color:var(--warn);font-weight:600}
+.msgs{list-style:none;margin:0;padding:0} .msgs li{display:flex;gap:12px 24px;justify-content:space-between;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--rule)}
+.msgs p{margin:2px 0 0;overflow-wrap:anywhere} .msgs button{flex:none;min-width:92px}
+iframe{display:block;width:100%;height:75vh;min-height:420px;margin-top:12px;border:1px solid var(--rule);border-radius:4px;background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--rule)}
+@media (max-width:760px){body{padding:18px 16px 40px} .sums div{flex-basis:50%} .sums .max{flex-basis:100%;order:1}
+ .files .file,.store{padding:12px} .msgs li{flex-direction:column} .go .primary{width:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Harborline recall planner</h1>
+  <p class="soft">Nothing leaves this computer. This page sends no texts and books nothing. It drafts. A person sends.</p>
+</header>
+<noscript><p class="alert">This page needs JavaScript turned on.</p></noscript>
+<main>
+<form id="form" novalidate>
+  <section aria-labelledby="h-files">
+    <div class="head">
+      <div><h2 id="h-files">1. The four files</h2><p>Choose this week's files. Each one replaces the file shown.</p></div>
+      <button type="button" id="sample">Load sample week</button>
+    </div>
+    <div class="files" id="files"></div>
+    <p class="alert" id="mixed" hidden></p>
+  </section>
+  <section aria-labelledby="h-count">
+    <h2 id="h-count">2. Truck counts</h2>
+    <p id="count-hint">Count every kit in the store after the truck is unloaded. Leave blank if not counted yet.</p>
+    <div class="stores" id="stores"></div>
+    <div class="opts">
+      <div><label class="l" for="day">Run day</label><select id="day"></select></div>
+      <div><label class="l" for="week">Week of (a Monday)</label><input type="date" id="week"></div>
+      <label class="check"><input type="checkbox" id="include"> Include today in the days we can offer</label>
+    </div>
+  </section>
+  <div class="go">
+    <button class="primary" id="run" disabled>Loading planner...</button>
+    <p class="soft" id="status" role="status"></p>
+  </div>
+</form>
+<div class="alert" id="error" role="alert" tabindex="-1" hidden></div>
+<section id="results" aria-labelledby="h-results" tabindex="-1" hidden></section>
+</main>
+<footer><p class="soft">Rules: see <a href="./README.md">README</a></p></footer>
+
+<script type="module">
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const FILES = {
+  "holds.csv": "Who is waiting", "arrivals.csv": "What parts came in",
+  "booked.csv": "Cars that already have a day", "week_capacity.csv": "Open bay time and loaners"};
+const SAMPLE_WEEK = "2026-11-16", SAMPLE_LABEL = "sample: week of Nov 16, 2026";
+const DOWNLOADS = {"plan.md": "text/markdown", "plan.json": "application/json", "texts.csv": "text/csv",
+  "call_list.csv": "text/csv", "plan.html": "text/html"};
+const RUN = `
+import contextlib, importlib, io, json, os, shutil, sys, traceback
+
+def run_planner(args):
+    os.chdir("/work")
+    if "/work" not in sys.path:
+        sys.path.insert(0, "/work")
+    for name in ("planner", "render"):
+        sys.modules.pop(name, None)
+    importlib.invalidate_caches()
+    shutil.rmtree("out", ignore_errors=True)
+    sys.argv = ["planner.py", *args]
+    log, code = io.StringIO(), 0
+    with contextlib.redirect_stdout(log), contextlib.redirect_stderr(log):
+        try:
+            import planner
+            planner.main()
+        except SystemExit as e:
+            code = e.code or 0
+        except Exception as e:
+            traceback.print_exc()
+            code = f"The planner stopped on something it did not expect: {type(e).__name__}: {e}"
+    if code and not isinstance(code, str):
+        code = log.getvalue().strip() or f"The planner stopped with code {code}."
+    return json.dumps({"error": code or None, "log": log.getvalue()})
+
+run_planner`;
+
+const $ = id => document.getElementById(id);
+const loaded = {};            // file name -> {bytes, label, sample}, or {problem}
+let runPlanner = null, py = null, reading = 0, weekTouched = false, blobUrls = [];
+
+// All page content is built here with textContent, so nothing in a file can act as HTML.
+function el(tag, props = {}, ...kids) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === "class") node.className = v;
+    else if (k.startsWith("on")) node.addEventListener(k.slice(2), v);
+    else if (v === true) node.setAttribute(k, "");
+    else if (v !== false && v != null) node.setAttribute(k, v);
+  }
+  node.append(...kids.flat().filter(k => k != null).map(k => k instanceof Node ? k : String(k)));
+  return node;
+}
+
+// ---- CSV ----
+function parseCsv(text) {     // every line is kept; a blank line is an empty list, as in Python's csv
+  const rows = [];
+  let row = [], cell = "", quoted = false, started = false;
+  const endCell = () => { row.push(cell); cell = ""; started = false; };
+  const endRow = () => { if (row.length || cell || started) endCell(); rows.push(row); row = []; };
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"' && !cell && !started) quoted = started = true;
+    else if (c === ",") endCell();
+    else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; endRow(); }
+    else cell += c;
+  }
+  if (row.length || cell || started) endRow();
+  return rows;
+}
+const csvText = rows => rows.map(r => r.map(v => /[",\r\n]/.test(v) ? `"${v.replaceAll('"', '""')}"` : v).join(",")).join("\r\n") + "\r\n";
+const decode = bytes => new TextDecoder().decode(bytes);
+function records(bytes) {
+  const [head = [], ...rows] = parseCsv(decode(bytes)).filter(r => r.length);
+  return rows.map(r => new Map(head.map((h, i) => [h.trim(), (r[i] ?? "").trim()])));
+}
+
+// ---- Dates ----
+const asDate = iso => { const d = new Date(`${iso}T00:00:00Z`); return isNaN(d) ? null : d; };
+function niceDate(iso, year = false) {
+  const d = asDate(iso);
+  return d ? d.toLocaleDateString("en-US", {month: "short", day: "numeric", timeZone: "UTC", ...(year && {year: "numeric"})}) : String(iso);
+}
+function offerDate(plan, day) {
+  const d = asDate(plan.week_of);
+  d.setUTCDate(d.getUTCDate() + DAYS.indexOf(day));
+  return `${day} ${niceDate(d.toISOString().slice(0, 10))}`;
+}
+const since = (plan, iso) => niceDate(iso, iso.slice(0, 4) !== plan.week_of.slice(0, 4));
+function thisMonday() {
+  const d = new Date();
+  d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+  return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+}
+
+// ---- Step 1: files ----
+const allSample = () => Object.keys(FILES).every(n => loaded[n]?.sample);
+function drawFile(name) {
+  const f = loaded[name], now = $(`now-${name}`);
+  now.classList.toggle("flag", !f?.bytes);
+  if (!f?.bytes) { now.textContent = f?.problem ?? "Not loaded"; return; }
+  const n = records(f.bytes).length;
+  now.replaceChildren(f.label, el("br"), el("strong", {}, `${n} ${n === 1 ? "row" : "rows"}`));
+}
+function filesChanged(names) {
+  clearResults();
+  names.forEach(drawFile);
+  if (names.includes("arrivals.csv")) drawStores();   // new truck, so typed counts are cleared
+  if (!weekTouched) $("week").value = allSample() ? SAMPLE_WEEK : thisMonday();
+  const old = Object.keys(FILES).filter(n => loaded[n]?.sample);
+  $("mixed").hidden = !old.length || allSample();
+  $("mixed").replaceChildren(el("strong", {}, "Still the sample: "), `${old.join(", ")}. Choose your own file for each before you use the plan.`);
+}
+async function busy(work) {
+  reading++; updateRun();
+  try { await work(); } finally { reading--; updateRun(); }
+}
+const loadSample = () => busy(async () => {
+  await Promise.all(Object.keys(FILES).map(async name => {
+    try {
+      const r = await fetch(`./data/${name}`, {cache: "no-cache"});
+      if (!r.ok) throw new Error(r.status);
+      loaded[name] = {bytes: new Uint8Array(await r.arrayBuffer()), label: SAMPLE_LABEL, sample: true};
+    } catch { loaded[name] = {problem: "The sample file could not be loaded."}; }
+  }));
+  weekTouched = false;
+  filesChanged(Object.keys(FILES));
+});
+const pickFile = (name, input) => busy(async () => {
+  const file = input.files[0];
+  if (!file) return;
+  clearResults();
+  try { loaded[name] = {bytes: new Uint8Array(await file.arrayBuffer()), label: file.name}; }
+  catch { loaded[name] = {problem: `Could not read ${file.name}. Choose it again.`}; }
+  input.value = "";           // so the same file can be chosen again after a fix
+  filesChanged([name]);
+});
+for (const [name, what] of Object.entries(FILES)) {
+  const input = el("input", {type: "file", id: `pick-${name}`, class: "vh", accept: ".csv,text/csv", "aria-describedby": `now-${name}`, onchange: () => pickFile(name, input)});
+  $("files").append(el("div", {class: "file"}, el("h3", {}, name), el("p", {class: "soft small"}, what),
+    el("p", {class: "now", id: `now-${name}`}, "Loading..."), input,
+    el("label", {class: "btn", for: `pick-${name}`}, "Choose file", el("span", {class: "vh"}, ` for ${name}`))));
+}
+
+// ---- Step 2: truck counts ----
+function drawStores() {
+  const rows = loaded["arrivals.csv"]?.bytes ? records(loaded["arrivals.csv"].bytes) : [];
+  const byStore = new Map(rows.filter(r => r.get("store")).map(r => [r.get("store"), r]));
+  $("stores").replaceChildren(...[...byStore].map(([store, r], i) => {
+    const inFile = r.get("counted_after_truck");
+    return el("div", {class: "store"},
+      el("label", {class: "l", for: `count-${i}`}, store),
+      el("input", {type: "number", id: `count-${i}`, min: 0, step: 1, inputmode: "numeric", "data-store": store, "aria-describedby": `count-hint info-${i}`}),
+      el("p", {class: "soft small", id: `info-${i}`}, `Shipping notice ${r.get("kits_on_shipping_notice") ?? "?"}, on hand before ${r.get("counted_on_hand_before") ?? "?"}`,
+        inFile ? el("span", {}, `. The file already has a count of ${inFile}. Type a number to replace it.`) : null));
+  }));
+  if (!byStore.size) $("stores").append(el("p", {class: "soft"}, "No stores found in arrivals.csv."));
+}
+function arrivalsWithCounts(bytes, typed) {
+  if (!typed.size) return bytes;
+  let text;
+  try { text = new TextDecoder("utf-8", {fatal: true}).decode(bytes); }
+  catch { return bytes; }     // let planner.py report the unreadable file
+  const rows = parseCsv(text), head = rows.find(r => r.length);
+  if (!head) return bytes;
+  const names = head.map(h => h.trim()), storeAt = names.indexOf("store"), at = names.indexOf("counted_after_truck");
+  if (storeAt < 0) return bytes;
+  // Rows with too few or too many fields stay that way, so planner.py still catches them.
+  for (const r of rows) {
+    if (!r.length) continue;
+    const value = typed.get((r[storeAt] ?? "").trim());
+    if (r === head) { if (at < 0) r.push("counted_after_truck"); }
+    else if (at < 0) r.push(value ?? "");
+    else if (value !== undefined && at < r.length) r[at] = value;
+  }
+  return new TextEncoder().encode(csvText(rows));
+}
+
+// ---- Run ----
+function updateRun() {
+  $("run").disabled = !runPlanner || reading > 0;
+  if (runPlanner) $("run").textContent = "Make this week's plan";
+}
+function clearResults() {
+  if (!$("results").hidden) $("status").textContent = "Something changed. Make the plan again.";
+  $("results").hidden = $("error").hidden = true;
+  $("results").replaceChildren(); $("error").replaceChildren();
+  blobUrls.forEach(URL.revokeObjectURL); blobUrls = [];
+}
+function showError(title, message) {
+  clearResults();
+  $("status").textContent = "";
+  $("error").replaceChildren(el("strong", {}, title), el("p", {}, message));
+  $("error").hidden = false;
+  $("error").focus();
+}
+function makePlan() {
+  if ($("run").disabled) return;
+  clearResults();
+  const typed = new Map();
+  for (const input of $("stores").querySelectorAll("input")) {
+    if (input.validity.badInput) return showError("No plan was made.", `Truck count for ${input.dataset.store} is not a number.`);
+    if (input.value.trim()) typed.set(input.dataset.store, input.value.trim());
+  }
+  const args = ["data/", "--today", $("day").value, "--week-of", $("week").value];
+  if ($("include").checked) args.push("--include-today");
+  try {
+    py.FS.mkdirTree("/work/data");
+    for (const f of py.FS.readdir("/work/data")) if (!f.startsWith(".")) py.FS.unlink(`/work/data/${f}`);
+    for (const name of Object.keys(FILES)) {
+      const bytes = loaded[name]?.bytes;
+      if (!bytes) return showError("No plan was made.", `${name} is not loaded. Choose the file and try again.`);
+      py.FS.writeFile(`/work/data/${name}`, name === "arrivals.csv" ? arrivalsWithCounts(bytes, typed) : bytes);
+    }
+    const list = py.toPy(args), result = JSON.parse(runPlanner(list));
+    list.destroy();
+    if (result.error) return showError("No plan was made. Fix this and try again.", result.error.replace(/^ERROR: /, ""));
+    const out = {};
+    for (const name of Object.keys(DOWNLOADS)) out[name] = py.FS.readFile(`/work/out/${name}`);
+    showResults(out);
+  } catch (e) {
+    console.error(e);
+    showError("No plan was made.", `Something went wrong in this page: ${e.message ?? e}. Reload the page and try again.`);
+  }
+}
+
+// ---- Results ----
+function table(cols, rows, empty, fit = false) {   // cols: [label, class]
+  if (!rows.length) return el("p", {}, empty);
+  return el("div", {class: fit ? "wide fit" : "wide", tabindex: 0, role: "region", "aria-label": "Table, scrolls sideways"},
+    el("table", {}, el("thead", {}, el("tr", {}, cols.map(([l, c]) => el("th", {scope: "col", class: c}, l)))),
+      el("tbody", {}, rows.map(r => el("tr", {}, r.map((v, i) => el("td", {class: cols[i][1]}, v)))))));
+}
+async function copy(text, button) {
+  let ok = true;
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const area = el("textarea", {class: "vh"});
+    area.value = text; document.body.append(area); area.select();
+    ok = document.execCommand("copy"); area.remove(); button.focus();
+  }
+  const label = button.dataset.label ??= button.textContent;
+  button.textContent = ok ? "Copied" : "Copy failed";
+  $("status").textContent = ok ? "Copied." : "Copy failed. Select the text and copy it by hand.";
+  setTimeout(() => { button.textContent = label; }, 1600);
+}
+function why(plan, o) {
+  const parts = [`Tier ${o.risk_tier}, waiting since ${since(plan, o.said_yes_date)}`];
+  // plan.json does not say which of the two it was, so name both.
+  if (o.offer_store !== o.home_store) parts.push("moved: home store had no bay that fits, or no kit for it");
+  if (o.kit_from !== o.offer_store) parts.push(`kit shuttled from ${o.kit_from}`);
+  return parts.join("; ");
+}
+function showResults(out) {
+  const plan = JSON.parse(decode(out["plan.json"])), t = plan.totals;
+  const uncounted = new Set(plan.kits.filter(k => !k.counted).map(k => k.store));
+  const offers = new Map(plan.offers.map(o => [o.hold_id, o]));
+  const texts = records(out["texts.csv"]), calls = records(out["call_list.csv"]);
+  const hold = r => r.get("hold_id");
+  const notYet = id => uncounted.has(offers.get(id)?.kit_from) ? el("span", {class: "flag"}, `Not yet: ${offers.get(id).kit_from} truck not counted`) : null;
+  const cap = s => s === "text" ? "Text" : "Call";
+
+  const noOffers = plan.first_offer_day ? "No offers this week." : "No offers. There is no day left this week after the run day.";
+  const offerPanel = [el("p", {}, "Work down this list in order. An offer is not an appointment until the customer says yes and picks a time. Tier A cars must be parked outside until fixed."),
+    table([["#", "n"], ["Hold", ""], ["Tier", ""], ["Waiting since", "nw"], ["Home store", ""], ["Offered at", ""], ["Day", "nw"], ["Text or call", ""], ["Loaner", ""], ["Kit from", ""], ["Why", "why"]],
+      plan.offers.map(o => [el("b", {}, o.order), o.hold_id, o.risk_tier, since(plan, o.said_yes_date), o.home_store,
+        o.offer_store === o.home_store ? o.offer_store : el("b", {}, o.offer_store), offerDate(plan, o.day), cap(o.channel), o.needs_loaner ? "Yes" : "No",
+        uncounted.has(o.kit_from) ? [o.kit_from, el("br"), el("span", {class: "flag small nw"}, "not counted")] : o.kit_from, why(plan, o)]), noOffers)];
+
+  const movePanel = [el("h3", {}, "Kits to move between stores"),
+    table([["From", ""], ["To", ""], ["Kits", "n"]], plan.kit_moves.map(m => [m.from, m.to, el("b", {}, m.kits)]), "No kits need to move.", true),
+    el("h3", {}, "Kits by store"),
+    table([["Store", ""], ["On hand before", "n"], ["Shipping notice", "n"], ["For cars already booked", "n"], ["Free", "n"], ["Truck", "nw"]],
+      plan.kits.map(k => [k.store, k.on_hand, k.on_notice, k.booked, el("b", {}, k.free), k.counted ? "Counted" : el("span", {class: "flag"}, "Not counted")]), "No stores.", true)];
+
+  const allText = texts.map(r => `${hold(r)} (${r.get("vin_id")}), ${r.get("type")}\n${r.get("message")}`).join("\n\n");
+  const textPanel = [el("p", {}, "Drafts for a person to send. Only people who said yes to texts are here."),
+    texts.length ? el("button", {type: "button", id: "copy-all", onclick: e => copy(allText, e.currentTarget)}, "Copy all") : el("p", {}, "No texts this week."),
+    el("ul", {class: "msgs"}, texts.map(r => el("li", {},
+      el("div", {}, el("b", {}, hold(r)), el("span", {class: "soft"}, ` ${r.get("vin_id")}, ${offers.has(hold(r)) ? `offer ${offers.get(hold(r)).order}` : "waiting"} `), notYet(hold(r)), el("p", {}, r.get("message"))),
+      el("button", {type: "button", "aria-label": `Copy text for ${hold(r)}`, onclick: e => copy(r.get("message"), e.currentTarget)}, "Copy"))))];
+
+  const callPanel = [el("p", {}, "Make offer calls in plan order. People on the waiting list come after."),
+    table([["Order", "nw"], ["Hold", ""], ["Script", "script"]],
+      calls.map(r => [r.get("order") ? el("b", {}, r.get("order")) : "Waiting", hold(r), [notYet(hold(r)), notYet(hold(r)) && el("br"), r.get("script")]]), "No calls this week.")];
+
+  const waitPanel = [el("p", {}, "No offer this week. They keep their place and are told so."),
+    table([["Place", "n"], ["Hold", ""], ["Tier", ""], ["Waiting since", "nw"], ["Home store", ""], ["Text or call", ""]],
+      plan.waiting.map((w, i) => [el("b", {}, i + 1), w.hold_id, w.risk_tier, since(plan, w.said_yes_date), w.home_store, cap(w.channel)]), "Nobody is waiting.", true)];
+  const reasons = {do_not_contact: "Asked not to be contacted", no_working_phone: "No working phone number"};
+  const nonePanel = [el("p", {}, "Do not text or call these people about this plan. No message is drafted for them."),
+    table([["Hold", ""], ["Car", ""], ["Home store", ""], ["Why", ""]], plan.no_contact.map(n => [n.hold_id, n.vin_id, n.home_store, reasons[n.reason] ?? n.reason]), "Everyone on the list can be contacted.", true)];
+  const flagPanel = [table([["Holds", ""], ["What was found", ""]], plan.flags.map(f => [f.hold_ids.join(", ") || "All", f.issue]), "No problems found in the files.", true)];
+
+  const frame = el("iframe", {title: "Printable plan", sandbox: "allow-same-origin allow-modals"});
+  frame.srcdoc = decode(out["plan.html"]);
+  const printPanel = [el("button", {type: "button", id: "print", onclick: () => { frame.contentWindow.focus(); frame.contentWindow.print(); }}, "Print"), frame];
+
+  const panels = [["Offers", offerPanel, plan.offers.length], ["Kit moves", movePanel, plan.kit_moves.length], ["Texts", textPanel, texts.length], ["Call list", callPanel, calls.length],
+    ["Waiting", waitPanel, plan.waiting.length], ["No contact", nonePanel, plan.no_contact.length], ["Flags", flagPanel, plan.flags.length], ["Printable plan", printPanel]];
+  const tabs = panels.map(([label, , n], i) => el("button", {type: "button", role: "tab", id: `tab-${i}`, "aria-controls": `panel-${i}`, onclick: () => select(i)}, n === undefined ? label : `${label} (${n})`));
+  const bodies = panels.map(([, body], i) => el("div", {class: "panel", role: "tabpanel", id: `panel-${i}`, "aria-labelledby": `tab-${i}`}, body));
+  function select(i) {
+    tabs.forEach((b, j) => { b.setAttribute("aria-selected", i === j); b.tabIndex = i === j ? 0 : -1; bodies[j].hidden = i !== j; });
+  }
+  const bar = el("div", {class: "tabs", role: "tablist", "aria-label": "Parts of the plan", onkeydown: e => {
+    const step = {ArrowRight: 1, ArrowLeft: -1}[e.key], at = tabs.indexOf(document.activeElement);
+    if (!step || at < 0) return;
+    e.preventDefault();
+    const next = (at + step + tabs.length) % tabs.length;
+    select(next); tabs[next].focus();
+  }}, tabs);
+  select(0);
+
+  const sum = (n, label, cls) => el("div", {class: cls ?? ""}, el("b", {}, n), " ", el("span", {}, label));
+  const short = plan.flags.filter(f => !f.hold_ids.length);
+  $("results").replaceChildren(
+    el("h2", {id: "h-results"}, `Plan for the week of ${niceDate(plan.week_of, true)}, run ${plan.run_day}`),
+    allSample() ? el("p", {class: "soft"}, "Made from the sample files.")
+      : $("mixed").hidden ? "" : el("div", {class: "alert"}, el("strong", {}, "Do not use this plan. "), "Some files are still the sample: ", Object.keys(FILES).filter(n => loaded[n]?.sample).join(", "), "."),
+    el("div", {class: "sums"}, sum(plan.kits.reduce((a, k) => a + k.free, 0), "free kits"), sum(t.offers, "offers"), sum(t.booked, "already booked"),
+      sum(`at most ${t.max_installs}`, "installed if every offer is accepted and shows", "max"), sum(t.kits_unused, "kits unused")),
+    short.length ? el("div", {class: "alert"}, el("strong", {}, "Short of kits"), short.map(f => el("p", {}, f.issue))) : "",
+    uncounted.size ? el("div", {class: "alert", id: "uncounted"}, el("strong", {}, `Truck not counted yet: ${[...uncounted].join(", ")}`),
+      el("p", {}, "Do not send an offer until the truck is counted at the store its kit comes from.")) : "",
+    bar, ...bodies,
+    el("section", {}, el("h2", {}, "Downloads"), el("div", {class: "row"}, Object.entries(DOWNLOADS).map(([name, type]) => {
+      const url = URL.createObjectURL(new Blob([out[name]], {type}));
+      blobUrls.push(url);
+      return el("a", {class: "btn", href: url, download: name}, name);
+    }))));
+  $("results").hidden = false;
+  $("status").textContent = "Plan ready.";
+  $("results").focus({preventScroll: true});
+  $("results").scrollIntoView();
+}
+
+// ---- Start ----
+$("day").append(...DAYS.map(d => el("option", {}, d)));
+$("week").value = SAMPLE_WEEK;
+$("week").addEventListener("input", () => { weekTouched = true; });
+$("form").addEventListener("input", e => { if (e.target.type !== "file") clearResults(); });
+$("form").addEventListener("submit", e => { e.preventDefault(); makePlan(); });
+$("sample").addEventListener("click", loadSample);
+loadSample();
+try {
+  const source = async name => {
+    const r = await fetch(`./${name}`, {cache: "no-cache"});
+    if (!r.ok) throw new Error(`${name} is missing (${r.status})`);
+    return r.text();
+  };
+  const [{loadPyodide}, planner, render] = await Promise.all([import("./vendor/pyodide/pyodide.mjs"), source("planner.py"), source("render.py")]);
+  py = await loadPyodide({indexURL: "./vendor/pyodide/"});
+  py.FS.mkdirTree("/work/data");
+  py.FS.writeFile("/work/planner.py", planner);
+  py.FS.writeFile("/work/render.py", render);
+  runPlanner = py.runPython(RUN);
+  updateRun();
+} catch (e) {
+  $("run").textContent = "Planner did not load";
+  showError("The planner could not load.", location.protocol === "file:"
+    ? "Open this page from its web link, not as a file on this computer."
+    : `Check the connection and reload the page. (${e.message ?? e})`);
+}
+</script>
+</body>
+</html>

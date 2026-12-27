@@ -224,7 +224,7 @@ def nice_date(plan, day):
 
 def offer_words(plan, o):
     store, home, when = o["offer_store"], o["home_store"], nice_date(plan, o["day"])
-    away = f", about half an hour from {home}, where a bay is open sooner" if store != home else ""
+    away = f", about half an hour from {home}, where we can fit you in sooner" if store != home else ""
     loaner = " A loaner car is held for you." if o["needs_loaner"] else ""
     facts = (f"Harborline {store}: we have your Calder fuel pump recall part and one is set aside for you. "
              f"We can do the repair {when} at {store}{away}. It takes about 3 hours.{loaner}")
