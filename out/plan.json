@@ -1,0 +1,540 @@
+{
+  "run_day": "Mon",
+  "first_offer_day": "Tue",
+  "week_of": "2026-11-16",
+  "kits": [
+    {
+      "store": "Northgate",
+      "on_hand": 5,
+      "on_notice": 12,
+      "booked": 4,
+      "free": 13,
+      "counted": false
+    },
+    {
+      "store": "Riverside",
+      "on_hand": 1,
+      "on_notice": 3,
+      "booked": 1,
+      "free": 3,
+      "counted": false
+    },
+    {
+      "store": "Bayview",
+      "on_hand": 0,
+      "on_notice": 2,
+      "booked": 2,
+      "free": 0,
+      "counted": false
+    },
+    {
+      "store": "Eastfield",
+      "on_hand": 1,
+      "on_notice": 4,
+      "booked": 0,
+      "free": 5,
+      "counted": false
+    }
+  ],
+  "offers": [
+    {
+      "order": 1,
+      "hold_id": "H002",
+      "vin_id": "CM-69344",
+      "risk_tier": "A",
+      "said_yes_date": "2026-08-26",
+      "home_store": "Northgate",
+      "offer_store": "Northgate",
+      "day": "Tue",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 2,
+      "hold_id": "H001",
+      "vin_id": "CM-95822",
+      "risk_tier": "A",
+      "said_yes_date": "2026-09-08",
+      "home_store": "Northgate",
+      "offer_store": "Northgate",
+      "day": "Wed",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 3,
+      "hold_id": "H028",
+      "vin_id": "CM-46130",
+      "risk_tier": "A",
+      "said_yes_date": "2026-10-05",
+      "home_store": "Bayview",
+      "offer_store": "Bayview",
+      "day": "Tue",
+      "channel": "call",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 4,
+      "hold_id": "H014",
+      "vin_id": "CM-42724",
+      "risk_tier": "A",
+      "said_yes_date": "2026-10-20",
+      "home_store": "Riverside",
+      "offer_store": "Riverside",
+      "day": "Tue",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Riverside"
+    },
+    {
+      "order": 5,
+      "hold_id": "H032",
+      "vin_id": "CM-84897",
+      "risk_tier": "A",
+      "said_yes_date": "2026-10-26",
+      "home_store": "Eastfield",
+      "offer_store": "Eastfield",
+      "day": "Tue",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Eastfield"
+    },
+    {
+      "order": 6,
+      "hold_id": "H016",
+      "vin_id": "CM-91281",
+      "risk_tier": "A",
+      "said_yes_date": "2026-11-05",
+      "home_store": "Northgate",
+      "offer_store": "Northgate",
+      "day": "Wed",
+      "channel": "call",
+      "needs_loaner": false,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 7,
+      "hold_id": "H027",
+      "vin_id": "CM-17851",
+      "risk_tier": "A",
+      "said_yes_date": "2026-11-09",
+      "home_store": "Northgate",
+      "offer_store": "Northgate",
+      "day": "Thu",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 8,
+      "hold_id": "H031",
+      "vin_id": "CM-64808",
+      "risk_tier": "A",
+      "said_yes_date": "2026-11-12",
+      "home_store": "Bayview",
+      "offer_store": "Bayview",
+      "day": "Wed",
+      "channel": "call",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 9,
+      "hold_id": "H047",
+      "vin_id": "CM-68796",
+      "risk_tier": "B",
+      "said_yes_date": "2026-08-30",
+      "home_store": "Northgate",
+      "offer_store": "Northgate",
+      "day": "Fri",
+      "channel": "call",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 10,
+      "hold_id": "H040",
+      "vin_id": "CM-91877",
+      "risk_tier": "B",
+      "said_yes_date": "2026-08-31",
+      "home_store": "Bayview",
+      "offer_store": "Bayview",
+      "day": "Thu",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 11,
+      "hold_id": "H018",
+      "vin_id": "CM-65096",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-04",
+      "home_store": "Northgate",
+      "offer_store": "Northgate",
+      "day": "Fri",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 12,
+      "hold_id": "H038",
+      "vin_id": "CM-69468",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-05",
+      "home_store": "Northgate",
+      "offer_store": "Eastfield",
+      "day": "Tue",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Eastfield"
+    },
+    {
+      "order": 13,
+      "hold_id": "H039",
+      "vin_id": "CM-85834",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-12",
+      "home_store": "Bayview",
+      "offer_store": "Bayview",
+      "day": "Fri",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 14,
+      "hold_id": "H035",
+      "vin_id": "CM-38910",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-14",
+      "home_store": "Eastfield",
+      "offer_store": "Eastfield",
+      "day": "Fri",
+      "channel": "call",
+      "needs_loaner": false,
+      "kit_from": "Eastfield"
+    },
+    {
+      "order": 15,
+      "hold_id": "H011",
+      "vin_id": "CM-68936",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-15",
+      "home_store": "Northgate",
+      "offer_store": "Eastfield",
+      "day": "Sat",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Eastfield"
+    },
+    {
+      "order": 16,
+      "hold_id": "H045",
+      "vin_id": "CM-48867",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-18",
+      "home_store": "Northgate",
+      "offer_store": "Eastfield",
+      "day": "Tue",
+      "channel": "call",
+      "needs_loaner": false,
+      "kit_from": "Eastfield"
+    },
+    {
+      "order": 17,
+      "hold_id": "H033",
+      "vin_id": "CM-93629",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-23",
+      "home_store": "Riverside",
+      "offer_store": "Riverside",
+      "day": "Wed",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Riverside"
+    },
+    {
+      "order": 18,
+      "hold_id": "H017",
+      "vin_id": "CM-21357",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-08",
+      "home_store": "Northgate",
+      "offer_store": "Eastfield",
+      "day": "Sat",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 19,
+      "hold_id": "H048",
+      "vin_id": "CM-11762",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-12",
+      "home_store": "Riverside",
+      "offer_store": "Riverside",
+      "day": "Thu",
+      "channel": "text",
+      "needs_loaner": true,
+      "kit_from": "Riverside"
+    },
+    {
+      "order": 20,
+      "hold_id": "H024",
+      "vin_id": "CM-32345",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-14",
+      "home_store": "Eastfield",
+      "offer_store": "Eastfield",
+      "day": "Wed",
+      "channel": "text",
+      "needs_loaner": false,
+      "kit_from": "Northgate"
+    },
+    {
+      "order": 21,
+      "hold_id": "H021",
+      "vin_id": "CM-70392",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-15",
+      "home_store": "Bayview",
+      "offer_store": "Bayview",
+      "day": "Sat",
+      "channel": "call",
+      "needs_loaner": false,
+      "kit_from": "Northgate"
+    }
+  ],
+  "kit_moves": [
+    {
+      "from": "Northgate",
+      "to": "Bayview",
+      "kits": 5
+    },
+    {
+      "from": "Northgate",
+      "to": "Eastfield",
+      "kits": 2
+    }
+  ],
+  "waiting": [
+    {
+      "hold_id": "H008",
+      "vin_id": "CM-46872",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-06",
+      "home_store": "Northgate",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H026",
+      "vin_id": "CM-93329",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-21",
+      "home_store": "Northgate",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H003",
+      "vin_id": "CM-15326",
+      "risk_tier": "B",
+      "said_yes_date": "2026-09-27",
+      "home_store": "Northgate",
+      "channel": "call"
+    },
+    {
+      "hold_id": "H013",
+      "vin_id": "CM-50741",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-05",
+      "home_store": "Northgate",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H046",
+      "vin_id": "CM-66150",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-16",
+      "home_store": "Riverside",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H034",
+      "vin_id": "CM-50693",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-17",
+      "home_store": "Riverside",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H015",
+      "vin_id": "CM-89788",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-19",
+      "home_store": "Eastfield",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H041",
+      "vin_id": "CM-47094",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-24",
+      "home_store": "Bayview",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H042",
+      "vin_id": "CM-37529",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-24",
+      "home_store": "Bayview",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H010",
+      "vin_id": "CM-83011",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-25",
+      "home_store": "Eastfield",
+      "channel": "call"
+    },
+    {
+      "hold_id": "H005",
+      "vin_id": "CM-70579",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-28",
+      "home_store": "Bayview",
+      "channel": "call"
+    },
+    {
+      "hold_id": "H012",
+      "vin_id": "CM-80199",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-31",
+      "home_store": "Northgate",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H022",
+      "vin_id": "CM-88992",
+      "risk_tier": "B",
+      "said_yes_date": "2026-10-31",
+      "home_store": "Eastfield",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H006",
+      "vin_id": "CM-83633",
+      "risk_tier": "B",
+      "said_yes_date": "2026-11-02",
+      "home_store": "Northgate",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H025",
+      "vin_id": "CM-51984",
+      "risk_tier": "B",
+      "said_yes_date": "2026-11-03",
+      "home_store": "Eastfield",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H030",
+      "vin_id": "CM-90309",
+      "risk_tier": "B",
+      "said_yes_date": "2026-11-06",
+      "home_store": "Northgate",
+      "channel": "call"
+    },
+    {
+      "hold_id": "H004",
+      "vin_id": "CM-36328",
+      "risk_tier": "B",
+      "said_yes_date": "2026-11-09",
+      "home_store": "Eastfield",
+      "channel": "text"
+    },
+    {
+      "hold_id": "H009",
+      "vin_id": "CM-59437",
+      "risk_tier": "B",
+      "said_yes_date": "2026-11-10",
+      "home_store": "Northgate",
+      "channel": "call"
+    },
+    {
+      "hold_id": "H029",
+      "vin_id": "CM-89808",
+      "risk_tier": "B",
+      "said_yes_date": "2026-11-13",
+      "home_store": "Riverside",
+      "channel": "text"
+    }
+  ],
+  "no_contact": [
+    {
+      "hold_id": "H044",
+      "vin_id": "CM-19433",
+      "home_store": "Northgate",
+      "reason": "no_working_phone"
+    },
+    {
+      "hold_id": "H043",
+      "vin_id": "CM-17989",
+      "home_store": "Northgate",
+      "reason": "no_working_phone"
+    },
+    {
+      "hold_id": "H037",
+      "vin_id": "CM-12225",
+      "home_store": "Bayview",
+      "reason": "no_working_phone"
+    },
+    {
+      "hold_id": "H036",
+      "vin_id": "CM-60290",
+      "home_store": "Riverside",
+      "reason": "do_not_contact"
+    },
+    {
+      "hold_id": "H020",
+      "vin_id": "CM-89769",
+      "home_store": "Northgate",
+      "reason": "do_not_contact"
+    }
+  ],
+  "flags": [
+    {
+      "hold_ids": [
+        "H009",
+        "H007"
+      ],
+      "issue": "CM-59437: 2 holds merged into H009"
+    },
+    {
+      "hold_ids": [
+        "H045",
+        "H019"
+      ],
+      "issue": "CM-48867: 2 holds merged into H045"
+    },
+    {
+      "hold_ids": [
+        "H023"
+      ],
+      "issue": "CM-60976 already booked, hold dropped"
+    }
+  ],
+  "totals": {
+    "booked": 7,
+    "offers": 21,
+    "max_installs": 28,
+    "kits_unused": 0
+  }
+}
