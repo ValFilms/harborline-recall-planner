@@ -226,20 +226,22 @@ def offer_words(plan, o):
     store, home, when = o["offer_store"], o["home_store"], nice_date(plan, o["day"])
     away = f", about half an hour from {home}, where we can fit you in sooner" if store != home else ""
     loaner = " A loaner car is held for you." if o["needs_loaner"] else ""
-    facts = (f"Harborline {store}: we have your Calder fuel pump recall part and one is set aside for you. "
+    facts = ("we have your Calder fuel pump recall part and one is set aside for you. "
              f"We can do the repair {when} at {store}{away}. It takes about 3 hours.{loaner}")
-    text = (" Reply YES and we will confirm a drop-off time with you, or NO to keep your place for another day. "
-            "You are not booked until you confirm. We hold this until 5 pm today. Reply STOP to opt out.")
-    script = (" Ask: yes, and we confirm a drop-off time, or no, and they keep their place for another day. "
-              "They are not booked until they confirm. We hold this until 5 pm today.")
-    return facts + text, facts + script
+    text = (f"Harborline {store}: {facts} Reply YES and we will confirm a drop-off time with you, or NO to keep "
+            "your place for another day. You are not booked until you confirm. We hold this until 5 pm today. "
+            "Reply STOP to opt out.")
+    script = (f'Say: "This is Harborline {store}. We have {facts[8:]} Does that day work for you?" '
+              "If yes: agree a drop-off time with them. If no: they keep their place for another day. "
+              "Hold this slot until 5 pm today.")
+    return text, script
 
 def waiting_words(w):
-    facts = (f"Harborline {w['home_store']}: you are still on our list for the Calder fuel pump recall and you "
-             "keep your place. We do not have a part and a day for you this week. "
-             "You are not booked.")
-    return (facts + " We will text you again next Monday with where you stand. Reply STOP to opt out.",
-            facts + " We will be in touch again next Monday with where you stand.")
+    facts = ("still on our list for the Calder fuel pump recall and you keep your place. "
+             "We do not have a part and a day for you this week. You are not booked.")
+    return (f"Harborline {w['home_store']}: you are {facts} We will text you again next Monday with where you "
+            "stand. Reply STOP to opt out.",
+            f'Say: "This is Harborline {w['home_store']}. You are {facts} We will be in touch again next Monday."')
 
 def messages(plan, customers):
     """Rows for texts.csv and call_list.csv."""
@@ -252,9 +254,9 @@ def messages(plan, customers):
             texts.append({**row, "message": text})
             continue
         if customers[item["hold_id"]]["sms_opt_in"] == "unknown":
-            script += " Ask for text opt-in."
+            script += ' Ask for text opt-in: "Can we text you about this recall?"'
         if customers[item["hold_id"]]["ok_other_store"] == "unknown":
-            script += " Ask if another Harborline store is OK."
+            script += ' Ask if another Harborline store is OK.'
         calls.append({**row, "order": item.get("order", ""), "script": script})
     return texts, calls
 

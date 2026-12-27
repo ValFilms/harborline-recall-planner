@@ -6,7 +6,7 @@ It writes the plan, the draft texts and the call scripts. A person checks them a
 
 ## How to run it next Monday
 
-Easiest: open the page (index.html, hosted from this repo). Load the four files, type each store's truck count, press "Make this week's plan". It runs the same planner.py in the browser. Nothing leaves the computer.
+Easiest: open the page (index.html, hosted from this repo). Type the kit count for each store and press "Show who to contact". You get a to-do list: kits to move, then one card per customer with the message to copy. "Use new files" loads next Monday's four files. It runs the same planner.py in the browser. Nothing leaves the computer.
 
 Or from a command line:
 
