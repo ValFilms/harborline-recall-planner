@@ -307,7 +307,7 @@ def main():
     check(args.today, DAYS, "--today")
     week_of = to_date(args.week_of, "--week-of")
     if week_of.weekday() != 0:
-        fail(f"--week-of must be a Monday, got {args.week_of}")
+        fail(f"The week-of date must be a Monday, got {args.week_of}")
     plan, customers = build(args.folder, args.today, week_of, args.include_today)
     texts, calls = messages(plan, customers)
     out = Path("out")
