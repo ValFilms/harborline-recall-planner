@@ -6,9 +6,9 @@ It writes the plan, the draft texts and the call scripts. A person checks them a
 
 ## How to run it next Monday
 
-Easiest: open the page (index.html, hosted from this repo). Pick your job and type your name. The four buttons at the top switch views:
+Easiest: open the page (index.html, hosted from this repo). Pick your job. Parts and Calls also ask for your name; Service and Overview only show things, so they don't. The four buttons at the top switch views:
 
-- Parts: count the kits at each store, then tick off the kits to move today.
+- Parts: type the kit count for each store (it saves by itself), then tick off the kits to move today.
 - Calls: one card per customer, with the message to copy and buttons for what they said.
 - Service: one store, day by day. What is already booked, who said yes, and what room is left.
 - Overview: the whole week in plain numbers, for all the stores.
@@ -44,7 +44,7 @@ If a file has a mistake, the run stops and says what is wrong. The files in `out
 
 ## Who did what, and when
 
-Type your name once on the page. Each count, kit move, contact and answer (yes, no, no answer) then shows who did it and when. The page also keeps a contact log, with the drop-off time when a customer agreed one. It is under More: "Download the contact log" saves contact_log.csv.
+Type your name once on the page. A count typed by someone whose job is not Parts says so, for example "Entered by Jasmine (Calls)". Each count, kit move, contact and answer (yes, no, no answer) then shows who did it and when. The page also keeps a contact log, with the drop-off time when a customer agreed one. It is under More: "Download the contact log" saves contact_log.csv.
 
 This log is saved in this browser only. Someone on another computer won't see it. Download it at the end of the day.
 
