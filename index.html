@@ -56,6 +56,10 @@ input[type=checkbox]{flex:none;width:28px;height:28px;margin:0;accent-color:var(
 h1 span{display:inline-block} #honest{margin-top:14px}
 .notice p+p{margin-top:8px} #blocked,.notice p{text-wrap:pretty} .nb{white-space:nowrap} #restored:not([hidden])+p{margin-top:8px} #blocked{margin-top:14px;padding:12px 16px;background:var(--red-tint);border-left:5px solid var(--red);border-radius:6px 12px 12px 6px} #blocked strong{color:var(--red)}
 .notice{margin-top:14px;padding:12px 16px;background:var(--yellow);border:1px solid var(--yellow-line);border-radius:12px}
+.notice.slim{padding:6px 14px;font-size:15px;line-height:1.4} .slim .link{font-size:15px} .slim .inline{margin:-10px 0} .slim p+p{margin-top:6px}
+#changed .line{display:flex;align-items:center;gap:4px 14px} #changed .line p{flex:1} #changed .line>.link{flex:none;margin:-12px 0}
+#opening h1{display:flex;align-items:center;gap:16px;font-size:26px} #opening .spin{flex:none}
+#match{margin-top:16px}
 section{margin-top:44px} section>p{margin-top:8px}
 .moves{margin-top:16px;background:#fff;border-radius:16px} .moves li+li{border-top:1px solid var(--line)}
 .move{display:flex;align-items:center;gap:16px;min-height:68px;padding:12px 20px;font-size:20px;font-weight:600;cursor:pointer;border-radius:16px}
@@ -82,9 +86,10 @@ section{margin-top:44px} section>p{margin-top:8px}
 .msg.quote{padding:0 0 0 12px;background:none;border-left:4px solid var(--ink);border-radius:0}
 .then{margin-top:6px;font-size:15px;line-height:1.4} .then ul{padding-left:17px;list-style:disc}
 .links{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:14px;margin:-6px 0 -3px;position:relative} .links .link{min-height:44px;font-size:15px}
-.no{margin:0 0 10px;font-size:16px;line-height:1.4}
+.no{margin:0 0 10px;font-size:16px;line-height:1.4} .no .small-btn{display:flex;margin-top:8px}
+.small-btn{min-height:44px;padding:6px 16px;font-size:16px} .wait-line{margin:8px 0 10px;font-size:16px;line-height:1.4;font-weight:600} .wait-line+button{width:100%}
+.said{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:650;color:var(--ink)}
 .acts{display:flex;align-items:center;gap:12px} .acts>*{min-height:46px;padding-block:6px} .acts .copy{padding-inline:12px} .copy{flex:1;color:#fff;background:var(--blue)} .copy:hover:not(:disabled){background:var(--blue-dark)}
-.wait .copy{color:var(--blue);background:#fff} .wait .copy:hover:not(:disabled){background:var(--blue-tint)}
 .done{display:flex;align-items:center;gap:12px;padding:0 18px 0 14px;font-weight:650;border:2px solid var(--line);border-radius:12px;cursor:pointer}
 .is-done{background:#e2e7ef;color:var(--soft)} .is-done h3{font-weight:600}
 .is-done .how,.is-done .tag,.is-done .status{color:#45516a;background:#d1d8e4} .is-done .msg{background:#eaeef4;border-color:#a9b4c8} .is-done .copy,.is-done .copy:hover:not(:disabled){color:var(--soft);background:none;border-color:#a9b4c8} .is-done .done{border-color:#a9b4c8}
@@ -111,7 +116,7 @@ section{margin-top:44px} section>p{margin-top:8px}
  body{padding:12px 16px 32px;font-size:17px} .lead{font-size:18px} h2{font-size:24px} h3{font-size:21px} section{margin-top:28px} .card{padding:12px 16px}
  .stores{gap:12px;margin:24px 0 16px} .store{padding:14px 14px 12px} .store label{font-size:18px} .store input{height:72px;font-size:38px} .store p{font-size:15px}
  .primary{min-height:64px;font-size:20px} .move{padding:10px 16px;font-size:17px} .top{gap:9px} .status{font-size:14px} .top .status{max-width:195px} .acts>*{min-height:44px;padding-block:5px} #list h1{font-size:29px} #list p{line-height:1.42}
- .file{align-items:flex-start;flex-direction:column;gap:10px} #go{margin-top:20px} .more{margin-top:36px}
+ .file{align-items:flex-start;flex-direction:column;gap:10px} #go{margin-top:20px} #match{width:100%} .more{margin-top:36px}
 }
 @media (prefers-reduced-motion:reduce){.spin{animation-duration:4s} .bar i{transition:none}}
 </style>
@@ -122,6 +127,10 @@ section{margin-top:44px} section>p{margin-top:8px}
 <template id="i-call"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 2.5 9.8 3l1.5 4.7-2.3 2.1a14 14 0 0 0 5.2 5.2l2.1-2.3 4.7 1.5.5 3.2a3 3 0 0 1-3.2 3.4C10.3 20.2 3.8 13.7 3.2 5.7A3 3 0 0 1 6.6 2.5z"/></svg></template>
 <main>
 
+<div id="opening" class="screen" hidden>
+  <h1 tabindex="-1"><span class="spin" aria-hidden="true"></span>Getting your list ready...</h1>
+</div>
+
 <div id="home" class="screen">
   <p class="week-note" hidden></p>
   <h1 tabindex="-1">Recall plan for this week</h1>
@@ -130,7 +139,8 @@ section{margin-top:44px} section>p{margin-top:8px}
   <form id="form" novalidate>
     <div class="stores" id="stores"></div>
     <p id="restored" hidden>Using the counts you typed earlier. <button type="button" class="link inline" id="clear-counts">Clear</button></p>
-    <p id="blank-help">Don't know yet? Leave it blank and continue.</p>
+    <p id="blank-help">Don't know yet? Leave it blank. Those customers will show as Wait.</p>
+    <button type="button" id="match">Counts match the paperwork</button>
     <div id="go">
       <button class="primary" id="run" disabled><span class="spin" aria-hidden="true"></span>Getting ready...</button>
       <p class="soft small" id="wait">This takes a few seconds. You can type your counts now.</p>
@@ -357,11 +367,24 @@ function drawStores() {
   $("stores").replaceChildren(...[...byStore].map(([store, r], i) => {
     const kits = Number(r.get("counted_on_hand_before")) + Number(r.get("kits_on_shipping_notice")), inFile = r.get("counted_after_truck");
     return el("div", {class: "store"}, el("label", {for: `count-${i}`}, store),
-      el("input", {type: "number", id: `count-${i}`, min: 0, step: 1, inputmode: "numeric", autocomplete: "off", "data-store": store, onfocus: e => e.target.select(), "aria-describedby": `info-${i} blank-help`}),
-      el("p", {class: "soft small", id: `info-${i}`}, inFile ? `Already counted: ${inFile}. Type to change it.` : `Paperwork says ${Number.isFinite(kits) ? kits : "?"}`));
+      el("input", {type: "number", id: `count-${i}`, min: 0, step: 1, inputmode: "numeric", autocomplete: "off", "data-store": store, "data-paperwork": !inFile && Number.isInteger(kits) && kits >= 0 ? kits : null, onfocus: e => e.target.select(), "aria-describedby": `info-${i} blank-help`}),
+      el("p", {class: "soft small", id: `info-${i}`}, inFile ? `Already counted: ${inFile}. Type to change it.` : `Shipping paperwork says ${Number.isFinite(kits) ? kits : "?"}`));
   }));
   for (const n of countBoxes()) n.value = saved.get(n.dataset.store) ?? "";
   $("restored").hidden = !countBoxes().some(n => n.value);
+  $("match").hidden = !countBoxes().some(n => n.dataset.paperwork);
+}
+// Only empty boxes are filled. A store already counted in the file keeps that count.
+function matchPaperwork() {
+  for (const n of countBoxes()) if (!n.value && !n.validity.badInput && n.dataset.paperwork) {
+    n.value = n.dataset.paperwork;
+    n.dispatchEvent(new Event("input", {bubbles: true}));
+  }
+  $("status").textContent = "Empty boxes filled with the paperwork numbers";
+}
+function enterCount(place) {
+  show("home");
+  countBoxes().find(n => n.dataset.store === place)?.focus();
 }
 function arrivalsWithCounts(bytes, typed) {
   if (!typed.size) return bytes;
@@ -402,6 +425,7 @@ function showError(message, fix = "file") {
   $("error").scrollIntoView({block: "nearest"});
 }
 function pageTrouble(message) {
+  if (!$("opening").hidden) show("home", false);
   $("error").replaceChildren(el("h2", {}, "This page has a problem."), el("p", {}, message),
     el("button", {type: "button", onclick: () => location.reload()}, "Reload the page"));
   $("error").hidden = false;
@@ -457,6 +481,10 @@ function whatChanged(plan, typed) {
   return now.change;
 }
 const lastLists = new Map();
+function dismissChange(week) {
+  const key = `recall-list:${week}`, last = store.get(key) ?? lastLists.get(key);
+  if (last) { last.change = null; lastLists.set(key, last); store.set(key, last); }
+}
 
 // ---- Done marks. Kept on this device, by week and car. The value says what was done, so a customer whose
 // offer changes after a new count (or who goes from waiting to an offer) is not shown as already contacted. ----
@@ -502,7 +530,13 @@ function splitScript(script) {
 }
 function card({order, channel, car, title, waitFor, park, why, message, mark, onflip, saidNo}) {
   const text = channel === "text", kind = text ? "text" : "call", {words, notes} = text ? {words: message, notes: []} : splitScript(message);
-  const flip = on => { node.classList.toggle("is-done", on); onflip?.(); };
+  const noKey = `no ${car}`, refresh = () => {
+    const no = !!saidNo && marks.get(prefix + noKey) === mark;
+    node.classList.toggle("is-done", box.checked || no);
+    acts.hidden = no;
+    if (saidNo) { said.hidden = !no; markNo.hidden = no; }
+  };
+  const flip = () => { refresh(); onflip?.(); }, setNo = on => { setMark(noKey, on && mark); flip(); };
   const box = doneBox(car, mark, flip, `Done, car ${car}`);
   const msg = el("div", {class: `msg short${text ? "" : " quote"}`}, el("span", {}, words));
   const full = el("button", {type: "button", class: "link full", "aria-expanded": "false", onclick: () => {
@@ -510,7 +544,18 @@ function card({order, channel, car, title, waitFor, park, why, message, mark, on
     full.setAttribute("aria-expanded", !short);
     full.textContent = short ? "Show full message" : "Show less";
   }}, "Show full message");
-  const no = saidNo ? el("p", {class: "no", hidden: true}, saidNo) : null;
+  const markNo = el("button", {type: "button", class: "small-btn mark-no", onclick: () => { setNo(true); undo.focus(); }}, "Mark as said no");
+  const undo = el("button", {type: "button", class: "small-btn", "aria-label": `Undo said no, car ${car}`, onclick: () => { setNo(false); (acts.querySelector("input, button")).focus(); }}, "Undo");
+  const said = saidNo ? el("div", {class: "said", hidden: true}, el("span", {}, `Said no. Slot free: ${saidNo.slot}`), undo) : null;
+  const no = saidNo && !waitFor ? el("div", {class: "no", hidden: true}, el("p", {}, saidNo.words,
+    saidNo.go ? [" ", el("button", {type: "button", class: "link inline go-waiting", onclick: saidNo.go}, "Go to the still-waiting list")] : ""), markNo) : null;
+  // Until the store is counted there is nothing to send: no message, no Copy, no Done.
+  const acts = waitFor ? el("div", {class: "hold"},
+      el("p", {class: "wait-line"}, `${box.checked ? "You already contacted this customer." : "Don't contact yet."} Ask parts how many kits ${waitFor} has.`),
+      el("button", {type: "button", class: "small-btn", onclick: () => enterCount(waitFor)}, `Enter ${waitFor}'s count`))
+    : el("div", {class: "acts"},
+      el("button", {type: "button", class: "copy", onclick: e => copy(words, e.currentTarget)}, text ? "Copy message" : "Copy what to say"),
+      el("label", {class: "done"}, box, "Done"));
   const node = el("li", {class: `card${waitFor ? " wait" : ""}`, "data-channel": kind, "data-car": car},
     el("div", {class: "top"}, order ? el("span", {class: "num"}, order) : null, el("span", {class: `how ${kind}`}, icon(kind), kind.toUpperCase()),
       el("span", {class: `status ${waitFor ? "hold-on" : "ok"}`}, waitFor ? waitWords(waitFor) : text ? "OK to send" : "OK to call")),
@@ -519,13 +564,11 @@ function card({order, channel, car, title, waitFor, park, why, message, mark, on
       el("button", {type: "button", class: "link copy-car", "aria-label": `Copy car number ${car}`, onclick: e => copy(car, e.currentTarget)}, "Copy")),
     park ? el("p", {class: "park-note"}, el("span", {class: "tag park"}, "Safety priority"), park) : null,
     el("p", {class: "why"}, why),
-    msg,
-    notes.length ? el("div", {class: "then"}, el("b", {}, "Then:"), el("ul", {}, notes.map(n => el("li", {}, n)))) : null,
-    el("div", {class: "links"}, full, no ? toggle(null, "link said-no", no, "Said no, or no answer?", "Said no, or no answer?") : null), no,
-    el("div", {class: "acts"},
-      el("button", {type: "button", class: "copy", onclick: e => copy(words, e.currentTarget)}, text ? "Copy message" : "Copy what to say"),
-      el("label", {class: "done"}, box, "Done")));
-  node.classList.toggle("is-done", box.checked);
+    ...(waitFor ? [] : [msg,
+      notes.length ? el("div", {class: "then"}, el("b", {}, "Then:"), el("ul", {}, notes.map(n => el("li", {}, n)))) : null,
+      el("div", {class: "links"}, full, no ? toggle(null, "link said-no", no, "Said no, or no answer?", "Said no, or no answer?") : null), no]),
+    said, acts);
+  refresh();
   return node;
 }
 function plainFlag(issue) {
@@ -558,7 +601,7 @@ function drawList(out, change) {
   // Contact these customers
   const bar = el("i"), tally = el("span", {id: "tally"});
   const startOver = el("button", {type: "button", class: "link", id: "start-over", onclick: () => {
-    if (!confirm("Clear every Done mark and every kit count you typed for this week?")) return;
+    if (!confirm("Clear every Done and Said no mark, and every kit count you typed for this week?")) return;
     for (const k of [...marks.keys()]) setMark(k.slice(prefix.length), "");
     clearCounts();
     lastLists.clear(); store.set(`recall-list:${plan.week_of}`, null);
@@ -569,24 +612,28 @@ function drawList(out, change) {
     tally.textContent = `${n} of ${offers.length} done`;
     bar.style.width = `${100 * n / (offers.length || 1)}%`;
     startOver.hidden = !marks.size && !countBoxes().some(b => b.value);
-    drawChange();
+    drawTold();
   };
   // Customers already told about a day they can no longer have. Checking Done on their new card settles it.
   const slots = new Map([...waiting.map(w => [w.vin_id, "waiting"]), ...offers.map(o => [o.vin_id, offerMark(o)])]);
-  const changeBox = el("div", {class: "notice", id: "changed"}), named = cars => cars.flatMap((c, i) => [i ? ", " : "", el("span", {class: "nb"}, `Car ${c}`)]);
-  const drawChange = () => {
-    const told = [...slots].filter(([car, slot]) => { const m = marks.get(prefix + car); return m?.startsWith("offer ") && m !== slot; }).map(([car]) => car);
-    const {off = [], added = [], moved = []} = change ?? {}, lines = [];
-    if (off.length) lines.push(` ${count(off.length, "customer")} came off: `, ...named(off), ".");
-    if (added.length) lines.push(` ${count(added.length, "customer")} added: `, ...named(added), ".");
-    if (moved.length) lines.push(` ${count(moved.length, "customer has", "customers have")} a new day or store: `, ...named(moved), ".");
-    changeBox.replaceChildren(...(lines.length ? [el("p", {}, el("strong", {}, "Your new count changed the list."), lines)] : []),
-      ...(told.length ? [el("p", {id: "told"}, el("strong", {}, "You already contacted ", named(told), "."), " Tell them the day is no longer available.")] : []));
-    changeBox.hidden = !changeBox.childNodes.length;
+  const named = cars => cars.flatMap((c, i) => [i ? ", " : "", el("span", {class: "nb"}, `Car ${c}`)]);
+  const toldBox = el("p", {class: "notice slim", id: "told"}), drawTold = () => {
+    const told = [...slots].filter(([car, slot]) => { const m = marks.get(prefix + car); return m?.startsWith("offer ") && m !== slot && marks.get(`${prefix}no ${car}`) !== m; }).map(([car]) => car);
+    toldBox.replaceChildren(el("strong", {}, "You already contacted ", named(told), "."), " Tell them the day is no longer available.");
+    toldBox.hidden = !told.length;
   };
+  const {off = [], added = [], moved = []} = change ?? {}, parts = [], details = el("p", {id: "change-details", hidden: true});
+  if (off.length) { parts.push(`${off.length} came off`); details.append(`${count(off.length, "customer")} came off: `, ...named(off), ". "); }
+  if (added.length) { parts.push(`${added.length} added`); details.append(`${count(added.length, "customer")} added: `, ...named(added), ". "); }
+  if (moved.length) { parts.push(`${moved.length} changed`); details.append(`${count(moved.length, "customer has", "customers have")} a new day or store: `, ...named(moved), "."); }
+  const changeBox = parts.length ? el("div", {class: "notice slim", id: "changed"},
+    el("div", {class: "line"}, el("p", {}, `Your new count changed the list (${parts.join(", ")}). `, toggle("change-more", "link inline", details, "Show details", "Hide details")),
+      el("button", {type: "button", class: "link", id: "dismiss", onclick: () => { dismissChange(plan.week_of); changeBox.remove(); $("list").querySelector("h1").focus({preventScroll: true}); }}, "Dismiss")), details) : "";
+  const goWaiting = () => { if (waitCards.hidden) waitButton.click(); waitButton.closest("section").scrollIntoView(); waitButton.focus({preventScroll: true}); };
   const offerCards = offers.map(o => card({order: o.order, channel: o.channel, car: o.vin_id, title: `Offer ${offerDate(plan, o.day)} at ${o.offer_store}`,
-    waitFor: waitFor(o.kit_from), park: o.risk_tier === "A" && "This customer was told to park the car outside. Contact them first.",
-    saidNo: `Their place is kept. ${waiting.length ? `Offer this slot (${offerDate(plan, o.day)} at ${o.offer_store}) to the next person on the still-waiting list who can come that day. Ask them, their days are not on this list.` : "Nobody else is waiting, so this slot stays open."}`,
+    waitFor: waitFor(o.kit_from), park: o.risk_tier === "A" && `This customer was told to park the car outside.${waitFor(o.kit_from) ? "" : " Contact them first."}`,
+    saidNo: {slot: `${offerDate(plan, o.day)} at ${o.offer_store}`, go: waiting.length && goWaiting,
+      words: `Their place is kept. ${waiting.length ? `Offer this slot (${offerDate(plan, o.day)} at ${o.offer_store}) to the next person on the still-waiting list who can come that day. Ask them, their days are not on this list.` : "Nobody else is waiting, so this slot stays open."}`},
     why: [`Waiting since ${since(plan, o.said_yes_date)}.`, o.needs_loaner ? "Needs a loaner car." : "",
       o.offer_store !== o.home_store ? `Lives near ${o.home_store}, offered ${o.offer_store} to fit them in sooner.` : ""].filter(Boolean).join(" "),
     message: words.get(o.hold_id), mark: offerMark(o), onflip: update}));
@@ -628,11 +675,11 @@ function drawList(out, change) {
     el("h1", {tabindex: -1}, el("span", {}, `${count(offers.length, "customer")} to contact today.`), kitsToMove ? [" ", el("span", {}, `${count(kitsToMove, "kit")} to move.`)] : ""),
     el("p", {class: "soft", id: "honest"}, `${t.booked === 1 ? "1 car already has an appointment" : `${t.booked} cars already have appointments`}. If everyone says yes, ${count(t.max_installs - missing, "car gets", "cars get")} fixed this week.`,
       noKit.map(s => ` ${s.store} has no kit for ${count(s.cars, "appointment")} already made.`)),
-    changeBox,
+    toldBox, changeBox,
     blocked.length ? el("p", {id: "blocked"}, el("strong", {}, `Do not contact ${blocked.length === 1 ? "this car" : "these cars"}: ${blocked.map(n => n.vin_id).join(", ")}.`), ` The ${blocked.length === 1 ? "owner" : "owners"} asked us not to.`) : "",
-    uncounted.length ? el("p", {class: "notice", id: "uncounted"}, el("strong", {}, `${uncounted.join(", ")}: not counted yet.`), " Cards marked Wait depend on those kits. Go back and type the counts when you have them.") : "",
+    uncounted.length ? el("p", {class: "notice slim", id: "uncounted"}, `Not counted yet: ${uncounted.join(", ")}. Their customers show as Wait. `,
+      el("button", {type: "button", class: "link inline", onclick: () => enterCount(uncounted[0])}, "Enter counts")) : "",
     el("section", {}, el("h2", {}, "1. Ask parts to move these kits today"),
-      moves.length ? el("p", {class: "soft"}, "Customers can be contacted while the kits are on the way.") : "",
       moves.length ? el("ul", {class: "moves"}, moves.map(m => {
         const words = `Move ${count(m.kits, "kit")} from ${m.from} to ${m.to}`;
         const row = el("li", {}, el("label", {class: "move"}, doneBox(`move ${m.from} > ${m.to}`, String(m.kits), on => { row.classList.toggle("is-done", on); update(); }, words),
@@ -674,10 +721,15 @@ $("form").addEventListener("submit", e => {
   setTimeout(() => { try { makePlan(); } finally { updateRun(); } }, 30);   // let the button repaint first
 });
 $("stores").addEventListener("input", saveCounts);
+$("match").addEventListener("click", matchPaperwork);
 $("clear-counts").addEventListener("click", () => { haveList = false; clearError(); clearCounts(); });
 $("sample").addEventListener("click", async () => { await loadSample(); show("home"); });
 drawUsing();
-loadSample(true);
+const filesIn = loadSample(true);
+// Work already started for this week: go straight back to the list.
+openMarks($("week").value);
+const reopening = marks.size > 0 || !!store.get(countsKey());
+if (reopening) show("opening", false);
 try {
   const source = async name => {
     const r = await fetch(`./${name}`, {cache: "no-cache"});
@@ -691,6 +743,11 @@ try {
   py.FS.writeFile("/work/render.py", render);
   runPlanner = py.runPython(RUN);
   updateRun();
+  if (reopening) {
+    await filesIn;
+    if (!$("opening").hidden) makePlan();
+    if (haveList) $("list").querySelector("#offers .card:not(.is-done)")?.scrollIntoView();
+  }
 } catch (e) {
   $("run").textContent = "Could not get ready";
   $("wait").hidden = true;
